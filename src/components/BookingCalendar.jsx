@@ -245,6 +245,12 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
         </div>
       )}
 
+      {!loading && (
+        <p className="mt-3 text-cream/60 text-xs font-body">
+          Need a Sunday? <a href="#contact" className="text-gold hover:text-gold-light underline underline-offset-4">Send me a message</a> and I&apos;ll see what I can do.
+        </p>
+      )}
+
       {/* Selected slot summary */}
       {selectedDate && selectedTime && (
         <motion.div
