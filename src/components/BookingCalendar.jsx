@@ -9,12 +9,14 @@ function formatDisplayTime(time24) {
   return `${h12}:${m.toString().padStart(2, '0')}${ampm}`
 }
 
-function formatEndTime(time24) {
+function formatEndTime(time24, durationHours = 2) {
   const [h, m] = time24.split(':').map(Number)
-  const endH = h + 2
+  const total = h * 60 + m + Math.round(durationHours * 60)
+  const endH = Math.floor(total / 60)
+  const endM = total % 60
   const ampm = endH >= 12 ? 'pm' : 'am'
   const h12 = endH % 12 || 12
-  return `${h12}:${m.toString().padStart(2, '0')}${ampm}`
+  return `${h12}:${endM.toString().padStart(2, '0')}${ampm}`
 }
 
 // How many days to show per page and how far out to allow booking
@@ -25,7 +27,7 @@ const MAX_DAYS_OUT = 365   // allow booking up to 1 year in advance
 // Standard session start slots (leaving room for session + wrap)
 const NODA_SLOTS = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00']
 
-export default function BookingCalendar({ onSelect, selectedDate, selectedTime, isStudio = false }) {
+export default function BookingCalendar({ onSelect, selectedDate, selectedTime, isStudio = false, duration = 2 }) {
   const today = new Date()
   today.setHours(0, 0, 0, 0)
 
@@ -53,7 +55,7 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
 
   useEffect(() => {
     fetchAvailability()
-  }, [viewStart])
+  }, [viewStart, duration])
 
   const generateAvailability = (days) => {
     const map = {}
@@ -62,7 +64,7 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
       const dateStr = day.toISOString().split('T')[0]
       if (isStudio) {
         // NoDa Art House: open every day 9am–9pm, all standard slots available
-        map[dateStr] = NODA_SLOTS
+        map[dateStr] = NODA_SLOTS.filter((t) => parseInt(t, 10) + duration <= 21)
       } else {
         // Generic outdoor/location sessions: Mon–Sat only, estimated slots
         if (dow === 0) continue
@@ -71,7 +73,8 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
         const count = dow === 6 ? (seed % 2 === 0 ? 2 : 3) : (seed % 3 === 0 ? 0 : seed % 3 === 1 ? 2 : 3)
         if (count === 0) { map[dateStr] = []; continue }
         const picked = allSlots.filter((_, i) => (seed + i) % Math.ceil(allSlots.length / count) === 0).slice(0, count)
-        map[dateStr] = picked.length ? picked : allSlots.slice(0, count)
+        map[dateStr] = (picked.length ? picked : allSlots.slice(0, count))
+          .filter((t) => parseInt(t, 10) + duration <= 20)
       }
     }
     return map
@@ -83,7 +86,7 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
     try {
       const startStr = viewStart.toISOString().split('T')[0]
       const endStr = viewEnd.toISOString().split('T')[0]
-      const res = await fetch(`/api/availability?start=${startStr}&end=${endStr}`)
+      const res = await fetch(`/api/availability?start=${startStr}&end=${endStr}&duration=${duration}`)
       if (!res.ok) throw new Error('Failed to fetch availability')
       const data = await res.json()
       const map = {}
@@ -92,6 +95,10 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
       }
       setAvailability(map)
       setSource(data.source || 'live')
+      // A new session length can make the chosen time impossible; clear it
+      if (selectedDate && selectedTime && map[selectedDate] && !map[selectedDate].includes(selectedTime)) {
+        onSelect({ date: '', time: '' })
+      }
     } catch {
       // No live API — show NoDa hours or estimated outdoor slots
       setAvailability(generateAvailability(viewDays))
@@ -230,7 +237,7 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
               <option value="">{activeDate ? 'Select a time' : 'Pick a date first'}</option>
               {(availability[activeDate] || []).map((time) => (
                 <option key={time} value={time}>
-                  {formatDisplayTime(time)} – {formatEndTime(time)}
+                  {formatDisplayTime(time)} – {formatEndTime(time, duration)}
                 </option>
               ))}
             </select>
@@ -252,7 +259,7 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
                 weekday: 'long', month: 'long', day: 'numeric'
               })}
               {' · '}
-              {formatDisplayTime(selectedTime)} – {formatEndTime(selectedTime)}
+              {formatDisplayTime(selectedTime)} – {formatEndTime(selectedTime, duration)}
             </p>
           </div>
           <button

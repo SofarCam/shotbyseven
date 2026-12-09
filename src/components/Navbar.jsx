@@ -8,6 +8,7 @@ const navLinks = [
   { label: 'Work', href: '#gallery' },
   { label: 'Services', href: '#services' },
   { label: 'Book', href: '#smart-booking' },
+  { label: 'Creators', href: '/creators', route: true },
   { label: 'Studio', href: '/studio', route: true },
   { label: 'Journal', href: '/blog', route: true },
   { label: 'Contact', href: '#contact' },

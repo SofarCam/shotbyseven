@@ -17,7 +17,7 @@ export default function Hero() {
   return (
     <section
       ref={ref}
-      className="relative h-svh flex items-end md:items-center justify-center overflow-hidden"
+      className="relative h-svh flex items-end justify-center overflow-hidden"
     >
       {/* Background — <img> instead of background-image so LCP is measurable */}
       <motion.div style={{ y, scale }} className="absolute inset-0 z-0">
@@ -35,7 +35,7 @@ export default function Hero() {
       </motion.div>
 
       {/* Content */}
-      <motion.div style={{ opacity }} className="relative z-20 text-center px-6 pb-28 md:pb-0 max-w-5xl">
+      <motion.div style={{ opacity }} className="relative z-20 text-center px-6 pb-40 md:pb-24 max-w-5xl">
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -49,7 +49,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold leading-[0.9] text-cream mb-4"
+          className="font-display text-6xl sm:text-7xl md:text-8xl font-bold leading-[0.9] text-cream mb-4"
         >
           Shot by
           <br />
@@ -96,7 +96,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2.0, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 hidden md:flex flex-col items-center gap-3"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 hidden flex-col items-center gap-3"
       >
         <span className="font-heading text-[9px] tracking-[0.4em] uppercase text-cream/30">
           Scroll
