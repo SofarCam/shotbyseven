@@ -20,7 +20,6 @@ import About from './components/About'
 import Gallery from './components/Gallery'
 import InstagramStrip from './components/InstagramStrip'
 import Services from './components/Services'
-import PricingCalculator from './components/PricingCalculator'
 import SmartBooking from './components/SmartBooking'
 import Testimonials from './components/Testimonials'
 import FAQ from './components/FAQ'
@@ -107,8 +106,6 @@ function HomePage() {
             <Services onServiceSelect={handleServiceSelect} />
             <SectionDivider />
             <SevenFrequency />
-            <SectionDivider />
-            <PricingCalculator onBookNow={handleServiceSelect} />
             <SectionDivider />
             <SmartBooking />
             <FAQ />

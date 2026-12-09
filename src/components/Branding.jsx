@@ -166,7 +166,7 @@ export default function Branding() {
               Book a Session <HiArrowRight />
             </Link>
             <a
-              href="/#pricing-calculator"
+              href="/#smart-booking"
               className="inline-flex items-center gap-2 px-8 py-4 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.25em] uppercase hover:border-gold/50 hover:text-cream transition-all"
             >
               See Pricing
@@ -341,7 +341,7 @@ export default function Branding() {
             <Section className="mt-6">
               <p className="text-cream/30 text-xs font-body">
                 Studio rental at NoDa Art House is +$60/hr and not included. Travel within 100 miles is $50 flat.
-                Use the <a href="/#pricing-calculator" className="text-gold/70 hover:text-gold underline underline-offset-4 transition-colors">Pricing Calculator</a> for an exact quote.
+                The <a href="/#smart-booking" className="text-gold/70 hover:text-gold underline underline-offset-4 transition-colors">booking form</a> shows your exact quote.
               </p>
             </Section>
           </div>
