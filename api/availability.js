@@ -13,14 +13,19 @@ const DAY_END_HOUR = 20    // 8pm
 const SLOT_DURATION = 2    // hours
 const BUFFER_MINUTES = 30  // buffer before/after bookings
 
-function generateSlots(dayStart, dayEnd) {
-  const slots = []
-  const current = new Date(dayStart)
-  current.setHours(DAY_START_HOUR, 0, 0, 0)
+// Vercel runs in UTC, so convert Charlotte wall-clock time explicitly (handles DST)
+function easternTime(dateStr, hour) {
+  const utc = new Date(`${dateStr}T${String(hour).padStart(2, '0')}:00:00Z`)
+  const offset = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', timeZoneName: 'longOffset' })
+    .formatToParts(utc)
+    .find(p => p.type === 'timeZoneName').value.replace('GMT', '') || 'Z'
+  return new Date(`${dateStr}T${String(hour).padStart(2, '0')}:00:00${offset}`)
+}
 
-  while (current.getHours() + SLOT_DURATION <= DAY_END_HOUR) {
-    slots.push(new Date(current))
-    current.setHours(current.getHours() + 1)
+function generateSlots(dateStr) {
+  const slots = []
+  for (let hour = DAY_START_HOUR; hour + SLOT_DURATION <= DAY_END_HOUR; hour++) {
+    slots.push(easternTime(dateStr, hour))
   }
   return slots
 }
@@ -123,21 +128,17 @@ export default async function handler(req, res) {
       const dow = cursor.getDay()
       // Skip Sundays (0) — optional: remove if Cam works Sundays
       if (dow !== 0) {
-        const dayStart = new Date(cursor)
-        dayStart.setHours(0, 0, 0, 0)
-        const dayEnd = new Date(cursor)
-        dayEnd.setHours(23, 59, 59, 999)
-
-        const candidateSlots = generateSlots(dayStart, dayEnd)
+        const dateStr = cursor.toISOString().split('T')[0]
+        const candidateSlots = generateSlots(dateStr)
         const freeSlots = candidateSlots
           .filter(slot => isSlotFree(slot, busyPeriods))
           .map(slot => slot.toLocaleTimeString('en-US', {
-            hour: '2-digit', minute: '2-digit', hour12: false,
+            hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
             timeZone: 'America/New_York',
           }))
 
         days.push({
-          date: cursor.toISOString().split('T')[0],
+          date: dateStr,
           slots: freeSlots,
         })
       }

@@ -400,7 +400,7 @@ export default function SmartBooking() {
                 <p className="text-cream/60">
                   {formData.location === 'studio'
                     ? 'Check NoDa\'s calendar for open slots, then enter your date and time below.'
-                    : 'Pick an available slot — or scroll to find a time that works for you.'}
+                    : 'Pick a date, then a start time. Every slot is a 2-hour session.'}
                 </p>
               </div>
 
