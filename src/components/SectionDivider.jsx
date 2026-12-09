@@ -6,7 +6,7 @@ export default function SectionDivider() {
   const isInView = useInView(ref, { once: true, margin: '-40px' })
 
   return (
-    <div ref={ref} className="py-4">
+    <div ref={ref} className="py-2">
       <motion.div
         initial={{ scaleY: 0 }}
         animate={isInView ? { scaleY: 1 } : {}}

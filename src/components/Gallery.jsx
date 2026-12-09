@@ -41,6 +41,8 @@ export default function Gallery() {
   const images = getGalleryImages()
   const [activeCategory, setActiveCategory] = useState('All')
   const [lightboxShoot, setLightboxShoot] = useState(null)
+  const [showAll, setShowAll] = useState(false)
+  const PREVIEW_COUNT = 12
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-50px' })
 
@@ -112,11 +114,11 @@ export default function Gallery() {
           {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => { setActiveCategory(cat); setShowAll(false) }}
               className={`font-heading text-xs tracking-[0.2em] uppercase px-5 py-2.5 transition-all duration-300 ${
                 activeCategory === cat
                   ? 'bg-gold text-ink'
-                  : 'text-cream/40 hover:text-gold'
+                  : 'text-cream/70 hover:text-gold'
               }`}
             >
               {cat}
@@ -126,7 +128,7 @@ export default function Gallery() {
 
         <motion.div layout className="masonry-grid">
           <AnimatePresence mode="popLayout">
-            {displayImages.map((img, i) => (
+            {(showAll ? displayImages : displayImages.slice(0, PREVIEW_COUNT)).map((img, i) => (
               <motion.div
                 key={img.src}
                 layout
@@ -155,7 +157,7 @@ export default function Gallery() {
                         <span className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold block">
                           {img.category}
                         </span>
-                        <span className="font-heading text-[8px] tracking-[0.2em] uppercase text-cream/30 mt-1 block">
+                        <span className="font-heading text-[8px] tracking-[0.2em] uppercase text-cream/60 mt-1 block">
                           {img.shootCount > 1 ? `${img.shootCount} photos — View shoot` : 'Click to expand'}
                         </span>
                       </div>
@@ -182,9 +184,21 @@ export default function Gallery() {
           </AnimatePresence>
         </motion.div>
 
+        {!showAll && displayImages.length > PREVIEW_COUNT && (
+          <div className="relative -mt-40 pt-40 bg-gradient-to-b from-transparent to-ink text-center pointer-events-none">
+            <button
+              type="button"
+              onClick={() => setShowAll(true)}
+              className="pointer-events-auto font-heading text-xs tracking-[0.2em] uppercase px-8 py-4 border border-gold/60 text-gold hover:bg-gold hover:text-ink transition-colors duration-300"
+            >
+              See all {displayImages.length} sessions
+            </button>
+          </div>
+        )}
+
         {/* CTA — link the portfolio to booking */}
         <div className="text-center mt-16">
-          <p className="text-cream/30 text-sm font-body mb-5">
+          <p className="text-cream/60 text-sm font-body mb-5">
             See a style you like? Let's shoot something like it.
           </p>
           <a
@@ -213,7 +227,7 @@ export default function Gallery() {
             <button
               onClick={closeLightbox}
               aria-label="Close preview"
-              className="absolute top-6 right-6 text-cream/40 hover:text-gold transition-colors z-10"
+              className="absolute top-6 right-6 text-cream/70 hover:text-gold transition-colors z-10"
             >
               <HiX size={28} />
             </button>
@@ -222,7 +236,7 @@ export default function Gallery() {
               <button
                 onClick={(e) => { e.stopPropagation(); prevImg() }}
                 aria-label="Previous image"
-                className="absolute left-6 text-cream/30 hover:text-gold transition-colors z-10"
+                className="absolute left-6 text-cream/60 hover:text-gold transition-colors z-10"
               >
                 <HiChevronLeft size={36} />
               </button>
@@ -244,7 +258,7 @@ export default function Gallery() {
               <button
                 onClick={(e) => { e.stopPropagation(); next() }}
                 aria-label="Next image"
-                className="absolute right-6 text-cream/30 hover:text-gold transition-colors z-10"
+                className="absolute right-6 text-cream/60 hover:text-gold transition-colors z-10"
               >
                 <HiChevronRight size={36} />
               </button>
@@ -267,7 +281,7 @@ export default function Gallery() {
                   ))}
                 </div>
               )}
-              <div className="font-heading text-[10px] tracking-[0.3em] text-cream/30">
+              <div className="font-heading text-[10px] tracking-[0.3em] text-cream/60">
                 {lightboxShoot.index + 1} / {lightboxShoot.images.length}
                 {lightboxShoot.images.length > 1 && (
                   <span className="text-gold/40 ml-3">✦ Full Shoot</span>

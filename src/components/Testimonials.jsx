@@ -58,7 +58,7 @@ function VideoCard({ video, index }) {
       <div className="p-4 bg-warm-black">
         <p className="text-cream/60 text-sm font-body italic leading-relaxed mb-3">&ldquo;{video.quote}&rdquo;</p>
         <p className="font-display text-cream text-sm font-bold">{video.name}</p>
-        <p className="font-heading text-[9px] tracking-[0.2em] uppercase text-cream/30 mt-0.5">{video.session}</p>
+        <p className="font-heading text-[9px] tracking-[0.2em] uppercase text-cream/60 mt-0.5">{video.session}</p>
       </div>
     </motion.div>
   )
@@ -137,7 +137,7 @@ export default function Testimonials() {
               {testimonials[current].text}
             </p>
             <p className="font-display text-lg font-bold text-cream">{testimonials[current].name}</p>
-            <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/30 mt-1">
+            <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 mt-1">
               {testimonials[current].role}
             </p>
           </motion.div>
@@ -146,7 +146,7 @@ export default function Testimonials() {
             <button
               onClick={prev}
               aria-label="Previous testimonial"
-              className="w-12 h-12 border border-cream/10 flex items-center justify-center hover:border-gold/30 text-cream/30 hover:text-gold transition-colors"
+              className="w-12 h-12 border border-cream/10 flex items-center justify-center hover:border-gold/30 text-cream/60 hover:text-gold transition-colors"
             >
               <HiChevronLeft size={20} />
             </button>
@@ -166,7 +166,7 @@ export default function Testimonials() {
             <button
               onClick={next}
               aria-label="Next testimonial"
-              className="w-12 h-12 border border-cream/10 flex items-center justify-center hover:border-gold/30 text-cream/30 hover:text-gold transition-colors"
+              className="w-12 h-12 border border-cream/10 flex items-center justify-center hover:border-gold/30 text-cream/60 hover:text-gold transition-colors"
             >
               <HiChevronRight size={20} />
             </button>

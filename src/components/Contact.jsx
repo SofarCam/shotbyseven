@@ -68,7 +68,7 @@ export default function Contact() {
             Let&apos;s <span className="italic text-gold">create</span>
             <br />something together
           </h2>
-          <p className="text-cream/30 text-base leading-relaxed mb-12">
+          <p className="text-cream/60 text-base leading-relaxed mb-12">
             Have a project in mind? I&apos;d love to hear about it. Reach out and let&apos;s
             start a conversation about bringing your vision to life.
           </p>
@@ -79,7 +79,7 @@ export default function Contact() {
                 <HiMail className="text-gold" />
               </div>
               <div>
-                <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/30">Email</p>
+                <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60">Email</p>
                 <p className="text-cream font-medium">shotbyseven777@gmail.com</p>
               </div>
             </div>
@@ -88,9 +88,9 @@ export default function Contact() {
                 <HiLocationMarker className="text-gold" />
               </div>
               <div>
-                <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/30">Studio Location</p>
+                <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60">Studio Location</p>
                 <p className="text-cream font-medium">NoDa Art House — Charlotte, NC</p>
-                <p className="text-cream/20 text-xs">Studio rental $60/hr · Not included in session pricing</p>
+                <p className="text-cream/50 text-xs">Studio rental $60/hr · Not included in session pricing</p>
               </div>
             </div>
             <a href="https://instagram.com/shotbyseven777" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
@@ -98,7 +98,7 @@ export default function Contact() {
                 <FaInstagram className="text-gold" />
               </div>
               <div>
-                <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/30">Instagram</p>
+                <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60">Instagram</p>
                 <p className="text-cream font-medium group-hover:text-gold transition-colors">@shotbyseven777</p>
               </div>
             </a>
@@ -118,7 +118,7 @@ export default function Contact() {
             >
               <div className="font-display text-6xl text-gold mb-6">&#10003;</div>
               <h3 className="font-display text-2xl font-bold text-cream mb-3">Message Sent</h3>
-              <p className="text-cream/40 text-sm mb-8">
+              <p className="text-cream/70 text-sm mb-8">
                 I&apos;ll get back to you soon. Thanks for reaching out!
               </p>
               <button
@@ -131,7 +131,7 @@ export default function Contact() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-8">
               <div>
-                <label htmlFor="contact-name" className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/30 block mb-2">Name</label>
+                <label htmlFor="contact-name" className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 block mb-2">Name</label>
                 <input
                   id="contact-name"
                   type="text" name="name" autoComplete="name" value={formData.name} onChange={handleChange} required
@@ -140,7 +140,7 @@ export default function Contact() {
                 />
               </div>
               <div>
-                <label htmlFor="contact-email" className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/30 block mb-2">Email</label>
+                <label htmlFor="contact-email" className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 block mb-2">Email</label>
                 <input
                   id="contact-email"
                   type="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} required
@@ -149,7 +149,7 @@ export default function Contact() {
                 />
               </div>
               <div>
-                <label htmlFor="contact-phone" className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/30 block mb-2">Phone Number</label>
+                <label htmlFor="contact-phone" className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 block mb-2">Phone Number</label>
                 <input
                   id="contact-phone"
                   type="tel" name="phone" autoComplete="tel" value={formData.phone} onChange={handleChange}
@@ -158,7 +158,7 @@ export default function Contact() {
                 />
               </div>
               <div>
-                <label className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/30 block mb-2">
+                <label className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 block mb-2">
                   How would you like to be reached?
                 </label>
                 <div className="flex flex-wrap gap-3 mt-2">
@@ -170,7 +170,7 @@ export default function Contact() {
                       className={`font-heading text-[10px] tracking-[0.1em] uppercase px-4 py-2 border transition-all duration-200 ${
                         formData.preferredContact === method
                           ? 'border-gold bg-gold/10 text-gold'
-                          : 'border-cream/10 text-cream/30 hover:border-gold/30 hover:text-cream/50'
+                          : 'border-cream/10 text-cream/60 hover:border-gold/30 hover:text-cream/50'
                       }`}
                     >
                       {method}
@@ -185,9 +185,9 @@ export default function Contact() {
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <label htmlFor="contact-instagram" className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/30 block mb-2">Instagram Handle</label>
+                  <label htmlFor="contact-instagram" className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 block mb-2">Instagram Handle</label>
                   <div className="flex items-center">
-                    <span className="text-cream/30 mr-2">@</span>
+                    <span className="text-cream/60 mr-2">@</span>
                     <input
                       id="contact-instagram"
                       type="text"
@@ -203,7 +203,7 @@ export default function Contact() {
                 </motion.div>
               )}
               <div>
-                <label htmlFor="contact-message" className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/30 block mb-2">Message</label>
+                <label htmlFor="contact-message" className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 block mb-2">Message</label>
                 <textarea
                   id="contact-message"
                   name="message" value={formData.message} onChange={handleChange} rows={5} required
@@ -231,7 +231,7 @@ export default function Contact() {
               >
                 {sending ? 'Sending...' : 'Send Message'}
               </motion.button>
-              <p className="text-cream/20 text-xs font-body text-center">
+              <p className="text-cream/50 text-xs font-body text-center">
                 By submitting, you agree to our{' '}
                 <Link to="/privacy" className="underline hover:text-gold/60">Privacy Policy</Link>.
               </p>

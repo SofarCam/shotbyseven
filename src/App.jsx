@@ -101,6 +101,7 @@ function HomePage() {
             <About />
             <SectionDivider />
             <Gallery />
+            <Testimonials />
             <InstagramStrip />
             <Marquee />
             <Services onServiceSelect={handleServiceSelect} />
@@ -110,8 +111,6 @@ function HomePage() {
             <PricingCalculator onBookNow={handleServiceSelect} />
             <SectionDivider />
             <SmartBooking />
-            <Testimonials />
-            <SectionDivider />
             <FAQ />
             <SectionDivider />
             <Contact />

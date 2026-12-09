@@ -104,7 +104,7 @@ export default function About() {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="space-y-4 text-cream/40 text-base leading-relaxed mb-12"
+            className="space-y-4 text-cream/70 text-base leading-relaxed mb-12"
           >
             <p>
               Cameron, also known as Seven, is a Charlotte-based photographer
@@ -134,7 +134,7 @@ export default function About() {
                 className="border-t pt-4"
               >
                 <AnimatedCounter target={stat.number} suffix={stat.suffix} isInView={isInView} />
-                <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/30 mt-1">
+                <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 mt-1">
                   {stat.label}
                 </p>
               </motion.div>

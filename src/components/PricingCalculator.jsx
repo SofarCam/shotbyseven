@@ -65,7 +65,7 @@ export default function PricingCalculator({ onBookNow }) {
         <h2 className="font-display text-4xl lg:text-5xl font-bold text-cream mb-4">
           What&apos;s Your Session?
         </h2>
-        <p className="text-cream/40 text-sm max-w-md mx-auto">
+        <p className="text-cream/70 text-sm max-w-md mx-auto">
           $50/hr, 2-hour minimum. Set your time, add studio if you need it, and see your price in real time. No surprises.
         </p>
       </motion.div>
@@ -81,7 +81,7 @@ export default function PricingCalculator({ onBookNow }) {
         >
           {/* Session type */}
           <div>
-            <p className="font-heading text-[10px] tracking-[0.25em] uppercase text-cream/30 mb-4">Session Type</p>
+            <p className="font-heading text-[10px] tracking-[0.25em] uppercase text-cream/60 mb-4">Session Type</p>
             <div className="grid grid-cols-2 gap-2">
               {sessionTypes.map(t => (
                 <button
@@ -103,7 +103,7 @@ export default function PricingCalculator({ onBookNow }) {
           {/* Duration — hidden for fixed packages */}
           {!isFixed && (
           <div>
-            <p className="font-heading text-[10px] tracking-[0.25em] uppercase text-cream/30 mb-4">
+            <p className="font-heading text-[10px] tracking-[0.25em] uppercase text-cream/60 mb-4">
               Duration
               <span className="text-gold/50 ml-2">({selected?.minHours ?? 2}hr min)</span>
             </p>
@@ -139,7 +139,7 @@ export default function PricingCalculator({ onBookNow }) {
 
           {/* Add-ons */}
           <div>
-            <p className="font-heading text-[10px] tracking-[0.25em] uppercase text-cream/30 mb-4">Add-ons</p>
+            <p className="font-heading text-[10px] tracking-[0.25em] uppercase text-cream/60 mb-4">Add-ons</p>
             <div className="space-y-3">
               {!isFixed && (
               <label className="flex items-center gap-3 cursor-pointer group">
@@ -153,7 +153,7 @@ export default function PricingCalculator({ onBookNow }) {
                 </div>
                 <div onClick={() => setStudio(!studio)}>
                   <p className="font-heading text-[10px] tracking-[0.15em] uppercase text-cream/70">Studio A — NoDa Art House</p>
-                  <p className="text-cream/30 text-xs mt-0.5">+$60/hr · Professional studio space</p>
+                  <p className="text-cream/60 text-xs mt-0.5">+$60/hr · Professional studio space</p>
                 </div>
               </label>
               )}
@@ -169,7 +169,7 @@ export default function PricingCalculator({ onBookNow }) {
                 </div>
                 <div onClick={() => setReturning(!returning)}>
                   <p className="font-heading text-[10px] tracking-[0.15em] uppercase text-cream/70">Returning Client (3+ sessions)</p>
-                  <p className="text-cream/30 text-xs mt-0.5">50% loyalty discount · Automatically verified at checkout</p>
+                  <p className="text-cream/60 text-xs mt-0.5">50% loyalty discount · Automatically verified at checkout</p>
                 </div>
               </label>
             </div>
@@ -185,7 +185,7 @@ export default function PricingCalculator({ onBookNow }) {
           className="lg:sticky lg:top-24"
         >
           <div className="border border-cream/10 bg-cream/[0.02] p-8">
-            <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-cream/30 mb-6">Your Quote</p>
+            <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-cream/60 mb-6">Your Quote</p>
 
             <AnimatePresence mode="wait">
               {!sessionType ? (
@@ -196,7 +196,7 @@ export default function PricingCalculator({ onBookNow }) {
                   exit={{ opacity: 0 }}
                   className="text-center py-8"
                 >
-                  <p className="text-cream/20 text-sm font-body">Select a session type to see pricing</p>
+                  <p className="text-cream/50 text-sm font-body">Select a session type to see pricing</p>
                 </motion.div>
               ) : (
                 <motion.div
@@ -209,9 +209,9 @@ export default function PricingCalculator({ onBookNow }) {
                   {/* Session summary */}
                   <div className="space-y-3 mb-8">
                     <div className="flex justify-between items-center">
-                      <span className="text-cream/40 text-sm font-body">
+                      <span className="text-cream/70 text-sm font-body">
                         {selected.label}
-                        <span className="text-cream/25"> · {effectiveDuration}hr × $50</span>
+                        <span className="text-cream/50"> · {effectiveDuration}hr × $50</span>
                       </span>
                       <span className="text-cream/70 text-sm font-body">${sessionSubtotal}</span>
                     </div>
@@ -224,7 +224,7 @@ export default function PricingCalculator({ onBookNow }) {
 
                     {studio && (
                       <div className="flex justify-between items-center">
-                        <span className="text-cream/40 text-sm font-body">Studio A ({effectiveDuration}hr × $60)</span>
+                        <span className="text-cream/70 text-sm font-body">Studio A ({effectiveDuration}hr × $60)</span>
                         <span className="text-cream/70 text-sm font-body">+${studioAdd}</span>
                       </div>
                     )}
@@ -242,7 +242,7 @@ export default function PricingCalculator({ onBookNow }) {
 
                   {/* Total */}
                   <div className="flex justify-between items-end mb-2">
-                    <span className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/40">Total</span>
+                    <span className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/70">Total</span>
                     <motion.span
                       key={price}
                       initial={{ scale: 1.1, color: '#C9A84C' }}
@@ -254,7 +254,7 @@ export default function PricingCalculator({ onBookNow }) {
                     </motion.span>
                   </div>
 
-                  <p className="text-cream/25 text-xs font-body text-right mb-8">
+                  <p className="text-cream/50 text-xs font-body text-right mb-8">
                     {effectiveDuration}hr {selected.label.toLowerCase()}
                     {studio ? ' · Studio A' : ''}
                     {returning ? ' · Loyalty rate' : ''}
@@ -268,7 +268,7 @@ export default function PricingCalculator({ onBookNow }) {
                       <span className="text-gold font-bold">${deposit}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/30">Due on shoot day</span>
+                      <span className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60">Due on shoot day</span>
                       <span className="text-cream/60">${remaining}</span>
                     </div>
                   </div>
@@ -281,7 +281,7 @@ export default function PricingCalculator({ onBookNow }) {
                     Book This Session →
                   </button>
 
-                  <p className="text-cream/20 text-[10px] text-center mt-3 font-body">
+                  <p className="text-cream/50 text-[10px] text-center mt-3 font-body">
                     Loyalty discount verified automatically at checkout
                   </p>
                 </motion.div>
@@ -297,7 +297,7 @@ export default function PricingCalculator({ onBookNow }) {
               transition={{ duration: 0.4, delay: 0.1 }}
               className="mt-4 border border-cream/10 p-6"
             >
-              <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/30 mb-4">Every session includes</p>
+              <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 mb-4">Every session includes</p>
               <ul className="space-y-2">
                 {[
                   'Professional editing + color grading',

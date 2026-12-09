@@ -265,7 +265,7 @@ export default function SmartBooking() {
             Book a <span className="italic text-gold">Session</span>
             <GemMarker gemIndex={5} className="inline-block relative -top-3 ml-2" />
           </h2>
-          <p className="text-cream/40 max-w-lg mx-auto">
+          <p className="text-cream/70 max-w-lg mx-auto">
             Tell me when YOU&apos;re free — I&apos;ll match it with my calendar and respond within 24 hours.
           </p>
         </div>
@@ -325,7 +325,7 @@ export default function SmartBooking() {
                       onChange={(e) => setFormData(Object.assign({}, formData, { duration: parseFloat(e.target.value) }))}
                       className="w-full accent-gold"
                     />
-                    <div className="flex justify-between text-cream/30 text-xs mt-2">
+                    <div className="flex justify-between text-cream/60 text-xs mt-2">
                       <span>{sessionTypes.find(t => t.id === formData.sessionType) ? sessionTypes.find(t => t.id === formData.sessionType).minDuration : 1}hr min</span>
                       <span className="font-heading font-bold text-sm text-cream/60">Est. ${finalPrice}</span>
                       <span>8hr max</span>
@@ -343,7 +343,7 @@ export default function SmartBooking() {
                           key={count}
                           type="button"
                           onClick={() => setFormData(Object.assign({}, formData, { headcount: count }))}
-                          className={'font-heading text-[10px] tracking-[0.1em] uppercase px-4 py-2 border transition-all ' + (formData.headcount === count ? 'border-gold bg-gold/10 text-gold' : 'border-cream/10 text-cream/40 hover:border-gold/30')}
+                          className={'font-heading text-[10px] tracking-[0.1em] uppercase px-4 py-2 border transition-all ' + (formData.headcount === count ? 'border-gold bg-gold/10 text-gold' : 'border-cream/10 text-cream/70 hover:border-gold/30')}
                         >
                           {count === '1' ? 'Just me' : count + ' people'}
                         </button>
@@ -424,12 +424,12 @@ export default function SmartBooking() {
                     >
                       View NoDa's Live Calendar →
                     </a>
-                    <p className="text-cream/25 text-[10px] font-body mt-3">Opens in a new tab · $60/hr · Open 7 days</p>
+                    <p className="text-cream/50 text-[10px] font-body mt-3">Opens in a new tab · $60/hr · Open 7 days</p>
                   </motion.div>
 
                   {/* Manual date + time entry for studio */}
                   <div>
-                    <label htmlFor="studio-date-0" className="block font-heading text-[9px] tracking-[0.2em] uppercase text-cream/30 mb-3">
+                    <label htmlFor="studio-date-0" className="block font-heading text-[9px] tracking-[0.2em] uppercase text-cream/60 mb-3">
                       Your preferred date &amp; time
                     </label>
                     <div className="grid sm:grid-cols-2 gap-3">
@@ -457,7 +457,7 @@ export default function SmartBooking() {
                         }}
                         className="w-full bg-ink border border-cream/10 px-4 py-3 text-cream/70 focus:border-gold outline-none text-sm"
                       >
-                        <option value="" className="bg-ink text-cream/40">Select a time</option>
+                        <option value="" className="bg-ink text-cream/70">Select a time</option>
                         <option value="09:00" className="bg-ink">9:00am</option>
                         <option value="10:00" className="bg-ink">10:00am</option>
                         <option value="11:00" className="bg-ink">11:00am</option>
@@ -489,7 +489,7 @@ export default function SmartBooking() {
 
               {/* Fallback manual entry for 2nd/3rd preference */}
               <div>
-                <p className="font-heading text-[9px] tracking-[0.2em] uppercase text-cream/20 mb-3">
+                <p className="font-heading text-[9px] tracking-[0.2em] uppercase text-cream/50 mb-3">
                   Add backup dates (optional)
                 </p>
                 {[1, 2].map((i) => (
@@ -555,7 +555,7 @@ export default function SmartBooking() {
                   <div className="text-right">
                     {hasLoyaltyDiscount ? (
                       <>
-                        <p className="text-cream/30 text-xs line-through">${basePrice}</p>
+                        <p className="text-cream/60 text-xs line-through">${basePrice}</p>
                         <p className="text-gold font-bold">${finalPrice}</p>
                       </>
                     ) : (
@@ -572,7 +572,7 @@ export default function SmartBooking() {
                   className="flex items-center gap-3 py-3 px-4 border border-cream/10 bg-cream/5"
                 >
                   {lookupLoading ? (
-                    <span className="text-cream/40 text-sm font-heading tracking-wide">Checking your history...</span>
+                    <span className="text-cream/70 text-sm font-heading tracking-wide">Checking your history...</span>
                   ) : previousBookings === 0 ? (
                     <span className="text-cream/50 text-sm flex items-center gap-2">
                       <HiGift className="w-4 h-4 text-gold" /> First time booking — welcome!
@@ -630,7 +630,7 @@ export default function SmartBooking() {
 
               {/* Photo Upload */}
               <div>
-                <label htmlFor="photo-upload-input" className="block text-cream/60 text-sm mb-3">Inspiration / Reference Photos <span className="text-cream/30">(optional, max 3)</span></label>
+                <label htmlFor="photo-upload-input" className="block text-cream/60 text-sm mb-3">Inspiration / Reference Photos <span className="text-cream/60">(optional, max 3)</span></label>
                 {CLOUDINARY_CLOUD_NAME ? (
                   <div
                     onDragOver={(e) => e.preventDefault()}
@@ -641,17 +641,17 @@ export default function SmartBooking() {
                     {isUploading ? (
                       <p className="text-gold/70 text-sm font-heading tracking-wide animate-pulse">Uploading...</p>
                     ) : uploadedPhotos.length >= 3 ? (
-                      <p className="text-cream/30 text-sm">3 photos uploaded ✓</p>
+                      <p className="text-cream/60 text-sm">3 photos uploaded ✓</p>
                     ) : (
                       <>
                         <p className="text-cream/50 text-sm">Drag photos here or <span className="text-gold underline">click to browse</span></p>
-                        <p className="text-cream/25 text-xs mt-1">Max 3 photos · 5MB each · JPG or PNG</p>
+                        <p className="text-cream/50 text-xs mt-1">Max 3 photos · 5MB each · JPG or PNG</p>
                       </>
                     )}
                   </div>
                 ) : (
                   <div className="border border-cream/10 bg-cream/3 p-4">
-                    <p className="text-cream/40 text-xs font-body">Photo upload coming soon — paste inspo links in your vision above, or email references to <span className="text-gold">shotbyseven777@gmail.com</span></p>
+                    <p className="text-cream/70 text-xs font-body">Photo upload coming soon — paste inspo links in your vision above, or email references to <span className="text-gold">shotbyseven777@gmail.com</span></p>
                   </div>
                 )}
                 <input type="file" id="photo-upload-input" multiple accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => { handlePhotoUpload(e.target.files); e.target.value = '' }} />
@@ -683,7 +683,7 @@ export default function SmartBooking() {
                 />
               </div>
 
-              <p className="text-cream/20 text-xs font-body">
+              <p className="text-cream/50 text-xs font-body">
                 By submitting, you agree to our <Link to="/privacy" className="underline hover:text-gold/60">Privacy Policy</Link>.
               </p>
 

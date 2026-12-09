@@ -155,7 +155,7 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
             </span>
           )}
           {source === 'mock' && (
-            <span className="font-heading text-[9px] tracking-[0.1em] uppercase text-cream/20 border border-cream/10 px-2 py-0.5">
+            <span className="font-heading text-[9px] tracking-[0.1em] uppercase text-cream/50 border border-cream/10 px-2 py-0.5">
               Estimated
             </span>
           )}
@@ -195,7 +195,7 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
       )}
 
       {error && (
-        <p className="text-cream/30 text-xs font-body mb-4 border border-cream/10 p-3">{error}</p>
+        <p className="text-cream/60 text-xs font-body mb-4 border border-cream/10 p-3">{error}</p>
       )}
 
       {!loading && openDates.length === 0 && (

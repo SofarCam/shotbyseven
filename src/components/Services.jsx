@@ -130,12 +130,12 @@ export default function Services({ onServiceSelect }) {
                 )}
                 <Icon className="text-gold text-2xl mb-6 group-hover:scale-110 transition-transform duration-300" />
                 <h3 className="font-display text-lg font-bold text-cream mb-3">{service.title}</h3>
-                <p className="text-cream/30 text-sm leading-relaxed mb-6">{service.description}</p>
+                <p className="text-cream/60 text-sm leading-relaxed mb-6">{service.description}</p>
                 {service.caseStudySlug && (
                   <Link
                     to={`/blog/${service.caseStudySlug}`}
                     onClick={(e) => e.stopPropagation()}
-                    className="inline-block font-heading text-[9px] tracking-[0.15em] uppercase text-cream/30 hover:text-gold underline underline-offset-2 mb-4"
+                    className="inline-block font-heading text-[9px] tracking-[0.15em] uppercase text-cream/60 hover:text-gold underline underline-offset-2 mb-4"
                   >
                     See a Case Study →
                   </Link>
@@ -164,7 +164,7 @@ export default function Services({ onServiceSelect }) {
             <HiGift className="text-gold text-2xl flex-shrink-0" />
             <div>
               <p className="font-display font-bold text-cream text-sm">Give the gift of a session</p>
-              <p className="text-cream/40 text-xs mt-0.5">Gift cards available in any amount — redeemable for any shoot.</p>
+              <p className="text-cream/70 text-xs mt-0.5">Gift cards available in any amount — redeemable for any shoot.</p>
             </div>
           </div>
           <Link
@@ -182,7 +182,7 @@ export default function Services({ onServiceSelect }) {
           transition={{ delay: 0.8, duration: 0.8 }}
           className="mt-10 text-center border border-cream/5 rounded p-4 bg-warm-black/50"
         >
-          <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/30">
+          <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60">
             <span className="text-gold">Studio Note</span> — Sessions requiring studio space are hosted at{' '}
             <a href="https://www.nodaarthouse.org" target="_blank" rel="noopener noreferrer" className="text-gold/60 hover:text-gold underline transition-colors">
               NoDa Art House
