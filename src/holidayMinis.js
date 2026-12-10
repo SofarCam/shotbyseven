@@ -4,7 +4,7 @@
 // "notify me" sign-ups instead.
 
 export const HOLIDAY_MINIS = {
-  dates: ['2026-10-24'],
+  dates: ['2026-10-24', '2026-12-19'],
   moreDatesComing: true, // shows "more dates coming" under the list
   timeWindow: '10am – 2pm',
   location: 'Studio A, NoDa Art House — 3109 Cullman Ave, Charlotte',
