@@ -173,7 +173,7 @@ export default function FAQ() {
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.5, delay: 0.6 }}
-          className="mt-10 text-cream/30 text-sm font-body"
+          className="mt-10 text-cream/60 text-sm font-body"
         >
           Still have questions?{' '}
           <a

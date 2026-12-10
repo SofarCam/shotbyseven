@@ -147,6 +147,12 @@ export default function SmartBooking() {
     return price
   }
 
+  const sessionHours = (() => {
+    const type = sessionTypes.find(t => t.id === formData.sessionType)
+    if (!type) return formData.duration
+    return type.fixed ? type.minDuration : Math.max(type.minDuration, formData.duration)
+  })()
+
   const effectiveCount = previousBookings !== null ? previousBookings : 0
   const hasLoyaltyDiscount = effectiveCount >= 3
   const basePrice = getBasePrice()
@@ -175,7 +181,7 @@ export default function SmartBooking() {
     ].filter(Boolean).join('\n')
 
     const packageInfo = {
-      label: (selectedType ? selectedType.label : 'Not selected') + ' — ' + formData.duration + 'hrs @ ' + (selectedLocation ? selectedLocation.label : ''),
+      label: (selectedType ? selectedType.label : 'Not selected') + ' — ' + sessionHours + 'hrs @ ' + (selectedLocation ? selectedLocation.label : ''),
       price: '$' + finalPrice + (hasLoyaltyDiscount ? ' (50% loyalty discount applied)' : ''),
     }
 
@@ -218,7 +224,7 @@ export default function SmartBooking() {
         email: formData.email,
         phone: formData.phone || '',
         session_type: packageInfo.label,
-        duration: formData.duration + ' hrs',
+        duration: sessionHours + ' hrs',
         headcount: formData.headcount,
         location: charlotteLocations.find(l => l.id === formData.location)?.label || '',
         dates: datesString,
@@ -265,7 +271,7 @@ export default function SmartBooking() {
             Book a <span className="italic text-gold">Session</span>
             <GemMarker gemIndex={5} className="inline-block relative -top-3 ml-2" />
           </h2>
-          <p className="text-cream/40 max-w-lg mx-auto">
+          <p className="text-cream/70 max-w-lg mx-auto">
             Tell me when YOU&apos;re free — I&apos;ll match it with my calendar and respond within 24 hours.
           </p>
         </div>
@@ -325,7 +331,7 @@ export default function SmartBooking() {
                       onChange={(e) => setFormData(Object.assign({}, formData, { duration: parseFloat(e.target.value) }))}
                       className="w-full accent-gold"
                     />
-                    <div className="flex justify-between text-cream/30 text-xs mt-2">
+                    <div className="flex justify-between text-cream/60 text-xs mt-2">
                       <span>{sessionTypes.find(t => t.id === formData.sessionType) ? sessionTypes.find(t => t.id === formData.sessionType).minDuration : 1}hr min</span>
                       <span className="font-heading font-bold text-sm text-cream/60">Est. ${finalPrice}</span>
                       <span>8hr max</span>
@@ -343,7 +349,7 @@ export default function SmartBooking() {
                           key={count}
                           type="button"
                           onClick={() => setFormData(Object.assign({}, formData, { headcount: count }))}
-                          className={'font-heading text-[10px] tracking-[0.1em] uppercase px-4 py-2 border transition-all ' + (formData.headcount === count ? 'border-gold bg-gold/10 text-gold' : 'border-cream/10 text-cream/40 hover:border-gold/30')}
+                          className={'font-heading text-[10px] tracking-[0.1em] uppercase px-4 py-2 border transition-all ' + (formData.headcount === count ? 'border-gold bg-gold/10 text-gold' : 'border-cream/10 text-cream/70 hover:border-gold/30')}
                         >
                           {count === '1' ? 'Just me' : count + ' people'}
                         </button>
@@ -398,98 +404,44 @@ export default function SmartBooking() {
             <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-8">
               <div className="text-center mb-6">
                 <p className="text-cream/60">
-                  {formData.location === 'studio'
-                    ? 'Check NoDa\'s calendar for open slots, then enter your date and time below.'
-                    : 'Pick an available slot — or scroll to find a time that works for you.'}
+                  Pick a date, then a start time. Times shown fit your {sessionHours}-hour session.
                 </p>
               </div>
 
-              {formData.location === 'studio' ? (
-                <div className="space-y-6">
-                  {/* NoDa banner */}
-                  <motion.div
-                    initial={{ opacity: 0, y: -6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="border border-gold/30 bg-gold/5 p-5"
+              {formData.location === 'studio' && (
+                <div className="border border-gold/30 bg-gold/5 p-5">
+                  <p className="font-heading text-[10px] tracking-[0.25em] uppercase text-gold mb-2">Studio A — NoDa Art House</p>
+                  <p className="text-cream/70 text-sm leading-relaxed">
+                    These are times I&apos;m free. I&apos;ll confirm Studio A is open for your slot within 24 hours. Studio rental is $60/hr.
+                  </p>
+                  <a
+                    href="https://www.nodaarthouse.com/booking-calendar/1hr-all-access-studio-rental"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block mt-3 font-heading text-[10px] tracking-[0.2em] uppercase text-gold hover:text-gold-light underline underline-offset-4"
                   >
-                    <p className="font-heading text-[10px] tracking-[0.25em] uppercase text-gold/60 mb-2">Studio A — NoDa Art House</p>
-                    <p className="text-cream/50 text-sm leading-relaxed mb-4">
-                      Check NoDa's live calendar for real-time availability, then enter your preferred date and time below.
-                    </p>
-                    <a
-                      href="https://www.nodaarthouse.com/booking-calendar/1hr-all-access-studio-rental"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 font-heading text-[10px] tracking-[0.2em] uppercase text-ink bg-gold px-5 py-2.5 hover:bg-gold/90 transition-colors"
-                    >
-                      View NoDa's Live Calendar →
-                    </a>
-                    <p className="text-cream/25 text-[10px] font-body mt-3">Opens in a new tab · $60/hr · Open 7 days</p>
-                  </motion.div>
-
-                  {/* Manual date + time entry for studio */}
-                  <div>
-                    <label htmlFor="studio-date-0" className="block font-heading text-[9px] tracking-[0.2em] uppercase text-cream/30 mb-3">
-                      Your preferred date &amp; time
-                    </label>
-                    <div className="grid sm:grid-cols-2 gap-3">
-                      <input
-                        id="studio-date-0"
-                        type="date"
-                        autoComplete="off"
-                        value={formData.theirDates[0]}
-                        onChange={(e) => {
-                          const newDates = formData.theirDates.slice()
-                          newDates[0] = e.target.value
-                          setFormData(Object.assign({}, formData, { theirDates: newDates }))
-                        }}
-                        min={new Date(Date.now() + 86400000).toISOString().split('T')[0]}
-                        className="w-full bg-transparent border border-cream/10 px-4 py-3 text-cream/70 focus:border-gold outline-none text-sm"
-                      />
-                      <label htmlFor="studio-time-0" className="sr-only">Preferred time</label>
-                      <select
-                        id="studio-time-0"
-                        value={formData.theirTimes[0]}
-                        onChange={(e) => {
-                          const newTimes = formData.theirTimes.slice()
-                          newTimes[0] = e.target.value
-                          setFormData(Object.assign({}, formData, { theirTimes: newTimes }))
-                        }}
-                        className="w-full bg-ink border border-cream/10 px-4 py-3 text-cream/70 focus:border-gold outline-none text-sm"
-                      >
-                        <option value="" className="bg-ink text-cream/40">Select a time</option>
-                        <option value="09:00" className="bg-ink">9:00am</option>
-                        <option value="10:00" className="bg-ink">10:00am</option>
-                        <option value="11:00" className="bg-ink">11:00am</option>
-                        <option value="12:00" className="bg-ink">12:00pm</option>
-                        <option value="13:00" className="bg-ink">1:00pm</option>
-                        <option value="14:00" className="bg-ink">2:00pm</option>
-                        <option value="15:00" className="bg-ink">3:00pm</option>
-                        <option value="16:00" className="bg-ink">4:00pm</option>
-                        <option value="17:00" className="bg-ink">5:00pm</option>
-                        <option value="18:00" className="bg-ink">6:00pm</option>
-                        <option value="19:00" className="bg-ink">7:00pm</option>
-                      </select>
-                    </div>
-                  </div>
+                    See NoDa&apos;s calendar →
+                  </a>
                 </div>
-              ) : (
-                <BookingCalendar
-                  selectedDate={formData.theirDates[0]}
-                  selectedTime={formData.theirTimes[0]}
-                  onSelect={({ date, time }) => {
-                    const newDates = formData.theirDates.slice()
-                    const newTimes = formData.theirTimes.slice()
-                    newDates[0] = date || ''
-                    newTimes[0] = time || ''
-                    setFormData(Object.assign({}, formData, { theirDates: newDates, theirTimes: newTimes }))
-                  }}
-                />
               )}
+
+              <BookingCalendar
+                duration={sessionHours}
+                isStudio={formData.location === 'studio'}
+                selectedDate={formData.theirDates[0]}
+                selectedTime={formData.theirTimes[0]}
+                onSelect={({ date, time }) => {
+                  const newDates = formData.theirDates.slice()
+                  const newTimes = formData.theirTimes.slice()
+                  newDates[0] = date || ''
+                  newTimes[0] = time || ''
+                  setFormData(Object.assign({}, formData, { theirDates: newDates, theirTimes: newTimes }))
+                }}
+              />
 
               {/* Fallback manual entry for 2nd/3rd preference */}
               <div>
-                <p className="font-heading text-[9px] tracking-[0.2em] uppercase text-cream/20 mb-3">
+                <p className="font-heading text-[9px] tracking-[0.2em] uppercase text-cream/50 mb-3">
                   Add backup dates (optional)
                 </p>
                 {[1, 2].map((i) => (
@@ -531,7 +483,7 @@ export default function SmartBooking() {
                   Back
                 </button>
                 <button type="button" onClick={() => setStep(3)}
-                  disabled={!formData.theirDates[0] || (formData.location === 'studio' && !formData.theirTimes[0])}
+                  disabled={!formData.theirDates[0] || !formData.theirTimes[0]}
                   className="flex-1 font-heading text-xs tracking-[0.2em] uppercase text-ink bg-gold px-8 py-4 hover:bg-gold-light transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                   Next: Contact Info
                 </button>
@@ -546,7 +498,7 @@ export default function SmartBooking() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-gold text-sm font-bold">
-                      {sessionTypes.find(t => t.id === formData.sessionType) ? sessionTypes.find(t => t.id === formData.sessionType).label : ''} — {formData.duration}hrs
+                      {sessionTypes.find(t => t.id === formData.sessionType) ? sessionTypes.find(t => t.id === formData.sessionType).label : ''} — {sessionHours}hrs
                     </p>
                     <p className="text-cream/50 text-xs mt-0.5">
                       {charlotteLocations.find(l => l.id === formData.location) ? charlotteLocations.find(l => l.id === formData.location).label : ''} · {formData.theirDates.filter(function(d) { return d }).join(', ')}
@@ -555,7 +507,7 @@ export default function SmartBooking() {
                   <div className="text-right">
                     {hasLoyaltyDiscount ? (
                       <>
-                        <p className="text-cream/30 text-xs line-through">${basePrice}</p>
+                        <p className="text-cream/60 text-xs line-through">${basePrice}</p>
                         <p className="text-gold font-bold">${finalPrice}</p>
                       </>
                     ) : (
@@ -572,7 +524,7 @@ export default function SmartBooking() {
                   className="flex items-center gap-3 py-3 px-4 border border-cream/10 bg-cream/5"
                 >
                   {lookupLoading ? (
-                    <span className="text-cream/40 text-sm font-heading tracking-wide">Checking your history...</span>
+                    <span className="text-cream/70 text-sm font-heading tracking-wide">Checking your history...</span>
                   ) : previousBookings === 0 ? (
                     <span className="text-cream/50 text-sm flex items-center gap-2">
                       <HiGift className="w-4 h-4 text-gold" /> First time booking — welcome!
@@ -630,7 +582,7 @@ export default function SmartBooking() {
 
               {/* Photo Upload */}
               <div>
-                <label htmlFor="photo-upload-input" className="block text-cream/60 text-sm mb-3">Inspiration / Reference Photos <span className="text-cream/30">(optional, max 3)</span></label>
+                <label htmlFor="photo-upload-input" className="block text-cream/60 text-sm mb-3">Inspiration / Reference Photos <span className="text-cream/60">(optional, max 3)</span></label>
                 {CLOUDINARY_CLOUD_NAME ? (
                   <div
                     onDragOver={(e) => e.preventDefault()}
@@ -641,17 +593,17 @@ export default function SmartBooking() {
                     {isUploading ? (
                       <p className="text-gold/70 text-sm font-heading tracking-wide animate-pulse">Uploading...</p>
                     ) : uploadedPhotos.length >= 3 ? (
-                      <p className="text-cream/30 text-sm">3 photos uploaded ✓</p>
+                      <p className="text-cream/60 text-sm">3 photos uploaded ✓</p>
                     ) : (
                       <>
                         <p className="text-cream/50 text-sm">Drag photos here or <span className="text-gold underline">click to browse</span></p>
-                        <p className="text-cream/25 text-xs mt-1">Max 3 photos · 5MB each · JPG or PNG</p>
+                        <p className="text-cream/50 text-xs mt-1">Max 3 photos · 5MB each · JPG or PNG</p>
                       </>
                     )}
                   </div>
                 ) : (
                   <div className="border border-cream/10 bg-cream/3 p-4">
-                    <p className="text-cream/40 text-xs font-body">Photo upload coming soon — paste inspo links in your vision above, or email references to <span className="text-gold">shotbyseven777@gmail.com</span></p>
+                    <p className="text-cream/70 text-xs font-body">Photo upload coming soon — paste inspo links in your vision above, or email references to <span className="text-gold">shotbyseven777@gmail.com</span></p>
                   </div>
                 )}
                 <input type="file" id="photo-upload-input" multiple accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => { handlePhotoUpload(e.target.files); e.target.value = '' }} />
@@ -683,7 +635,7 @@ export default function SmartBooking() {
                 />
               </div>
 
-              <p className="text-cream/20 text-xs font-body">
+              <p className="text-cream/50 text-xs font-body">
                 By submitting, you agree to our <Link to="/privacy" className="underline hover:text-gold/60">Privacy Policy</Link>.
               </p>
 

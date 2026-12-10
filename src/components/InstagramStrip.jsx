@@ -26,7 +26,7 @@ export default function InstagramStrip() {
           <h2 className="font-display text-4xl md:text-5xl font-bold text-cream mb-3">
             {HANDLE}
           </h2>
-          <p className="text-cream/30 text-sm">
+          <p className="text-cream/60 text-sm">
             Fresh sessions, behind-the-scenes, and client reveals — posted first on Instagram.
           </p>
         </motion.div>

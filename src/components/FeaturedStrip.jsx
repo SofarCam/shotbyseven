@@ -80,7 +80,7 @@ export default function FeaturedStrip() {
 
         {/* Progress dots + counter */}
         <div className="flex items-center gap-4 mt-10">
-          <span className="font-heading text-[10px] tracking-[0.2em] text-cream/30 tabular-nums">
+          <span className="font-heading text-[10px] tracking-[0.2em] text-cream/60 tabular-nums">
             {String(current + 1).padStart(2, '0')} / {String(featured.length).padStart(2, '0')}
           </span>
           <div className="flex gap-1.5">
@@ -114,7 +114,7 @@ export default function FeaturedStrip() {
         <button
           onClick={() => setCurrent((prev) => (prev - 1 + featured.length) % featured.length)}
           aria-label="Previous slide"
-          className="w-12 h-12 border border-cream/10 bg-ink/40 backdrop-blur flex items-center justify-center text-cream/40 hover:text-gold hover:border-gold/30 transition-colors"
+          className="w-12 h-12 border border-cream/10 bg-ink/40 backdrop-blur flex items-center justify-center text-cream/70 hover:text-gold hover:border-gold/30 transition-colors"
         >
           ‹
         </button>
@@ -123,7 +123,7 @@ export default function FeaturedStrip() {
         <button
           onClick={() => setCurrent((prev) => (prev + 1) % featured.length)}
           aria-label="Next slide"
-          className="w-12 h-12 border border-cream/10 bg-ink/40 backdrop-blur flex items-center justify-center text-cream/40 hover:text-gold hover:border-gold/30 transition-colors"
+          className="w-12 h-12 border border-cream/10 bg-ink/40 backdrop-blur flex items-center justify-center text-cream/70 hover:text-gold hover:border-gold/30 transition-colors"
         >
           ›
         </button>

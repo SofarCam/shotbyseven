@@ -2,7 +2,7 @@ import { google } from 'googleapis'
 
 // Vercel serverless function
 // GET /api/availability?start=2026-02-24&end=2026-03-10
-// Returns available 2-hour slots for each day based on Cam's Google Calendar
+// Returns available start times (for ?duration= hours, default 2) for each day based on Cam's Google Calendar
 
 const CALENDAR_ID = process.env.GOOGLE_CALENDAR_ID || 'shotbyseven777@gmail.com'
 const SERVICE_ACCOUNT_JSON = process.env.GOOGLE_SERVICE_ACCOUNT_JSON // JSON string of service account key
@@ -13,21 +13,25 @@ const DAY_END_HOUR = 20    // 8pm
 const SLOT_DURATION = 2    // hours
 const BUFFER_MINUTES = 30  // buffer before/after bookings
 
-function generateSlots(dayStart, dayEnd) {
-  const slots = []
-  const current = new Date(dayStart)
-  current.setHours(DAY_START_HOUR, 0, 0, 0)
+// Vercel runs in UTC, so convert Charlotte wall-clock time explicitly (handles DST)
+function easternTime(dateStr, hour) {
+  const utc = new Date(`${dateStr}T${String(hour).padStart(2, '0')}:00:00Z`)
+  const offset = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', timeZoneName: 'longOffset' })
+    .formatToParts(utc)
+    .find(p => p.type === 'timeZoneName').value.replace('GMT', '') || 'Z'
+  return new Date(`${dateStr}T${String(hour).padStart(2, '0')}:00:00${offset}`)
+}
 
-  while (current.getHours() + SLOT_DURATION <= DAY_END_HOUR) {
-    slots.push(new Date(current))
-    current.setHours(current.getHours() + 1)
+function generateSlots(dateStr, durationHours = SLOT_DURATION) {
+  const slots = []
+  for (let hour = DAY_START_HOUR; hour + durationHours <= DAY_END_HOUR; hour++) {
+    slots.push(easternTime(dateStr, hour))
   }
   return slots
 }
 
-function isSlotFree(slotStart, busyPeriods) {
-  const slotEnd = new Date(slotStart)
-  slotEnd.setHours(slotEnd.getHours() + SLOT_DURATION)
+function isSlotFree(slotStart, busyPeriods, durationHours = SLOT_DURATION) {
+  const slotEnd = new Date(slotStart.getTime() + durationHours * 60 * 60 * 1000)
 
   // Add buffer
   const bufferedStart = new Date(slotStart)
@@ -55,6 +59,11 @@ export default async function handler(req, res) {
 
   // Parse date range
   const { start, end } = req.query
+  // Session length in hours (0.5 steps, 1–8); defaults to the 2-hour minimum
+  const requested = parseFloat(req.query.duration)
+  const duration = Number.isFinite(requested)
+    ? Math.min(8, Math.max(1, Math.round(requested * 2) / 2))
+    : SLOT_DURATION
   if (!start || !end) {
     return res.status(400).json({ error: 'start and end query params required (YYYY-MM-DD)' })
   }
@@ -83,9 +92,10 @@ export default async function handler(req, res) {
       // Skip Sundays
       if (dow !== 0) {
         // Mock: Saturdays fewer slots, weekdays full
-        const slots = dow === 6
+        const slots = (dow === 6
           ? ['10:00', '12:00', '14:00']
-          : ['09:00', '11:00', '13:00', '15:00', '17:00']
+          : ['09:00', '11:00', '13:00', '15:00', '17:00'])
+          .filter(t => parseInt(t, 10) + duration <= DAY_END_HOUR)
         days.push({ date: dayStr, slots })
       }
       cursor.setDate(cursor.getDate() + 1)
@@ -123,21 +133,17 @@ export default async function handler(req, res) {
       const dow = cursor.getDay()
       // Skip Sundays (0) — optional: remove if Cam works Sundays
       if (dow !== 0) {
-        const dayStart = new Date(cursor)
-        dayStart.setHours(0, 0, 0, 0)
-        const dayEnd = new Date(cursor)
-        dayEnd.setHours(23, 59, 59, 999)
-
-        const candidateSlots = generateSlots(dayStart, dayEnd)
+        const dateStr = cursor.toISOString().split('T')[0]
+        const candidateSlots = generateSlots(dateStr, duration)
         const freeSlots = candidateSlots
-          .filter(slot => isSlotFree(slot, busyPeriods))
+          .filter(slot => isSlotFree(slot, busyPeriods, duration))
           .map(slot => slot.toLocaleTimeString('en-US', {
-            hour: '2-digit', minute: '2-digit', hour12: false,
+            hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
             timeZone: 'America/New_York',
           }))
 
         days.push({
-          date: cursor.toISOString().split('T')[0],
+          date: dateStr,
           slots: freeSlots,
         })
       }

@@ -49,7 +49,7 @@ export default function SevenFrequency() {
           <h2 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-cream leading-tight mb-8">
             Shot at <span className="italic text-gold">High Frequency</span>
           </h2>
-          <p className="text-cream/40 text-lg leading-relaxed">
+          <p className="text-cream/70 text-lg leading-relaxed">
             777 isn&apos;t just a number — it&apos;s alignment. Divine timing. The moment when your energy
             and your image meet and there&apos;s no gap between who you are and what people see.
             That&apos;s what every session is built toward.
@@ -68,7 +68,7 @@ export default function SevenFrequency() {
             >
               <p className="font-display text-4xl font-bold text-gold/30 mb-6 leading-none">{p.number}</p>
               <h3 className="font-display text-xl font-bold text-cream mb-3">{p.title}</h3>
-              <p className="text-cream/35 text-sm leading-relaxed">{p.body}</p>
+              <p className="text-cream/60 text-sm leading-relaxed">{p.body}</p>
             </motion.div>
           ))}
         </div>
@@ -88,7 +88,7 @@ export default function SevenFrequency() {
               The 777
             </h3>
             <p className="font-display text-2xl text-gold mb-8">$777</p>
-            <p className="text-cream/40 leading-relaxed max-w-md mb-8">
+            <p className="text-cream/70 leading-relaxed max-w-md mb-8">
               The full-frequency experience. Designed for coaches, creators, entrepreneurs, and
               anyone who knows their energy is their brand — and needs photos that prove it.
             </p>
@@ -112,7 +112,7 @@ export default function SevenFrequency() {
           <div className="flex-shrink-0 flex flex-col gap-4 md:min-w-[200px]">
             <div className="text-center border border-gold/20 p-6">
               <p className="font-display text-6xl font-bold text-gold leading-none mb-2">777</p>
-              <p className="font-heading text-[9px] tracking-[0.2em] uppercase text-cream/25">
+              <p className="font-heading text-[9px] tracking-[0.2em] uppercase text-cream/50">
                 Alignment · Frequency · Truth
               </p>
             </div>
@@ -122,7 +122,7 @@ export default function SevenFrequency() {
             >
               Book The 777 →
             </button>
-            <p className="text-cream/20 text-[10px] text-center font-heading tracking-wide">
+            <p className="text-cream/50 text-[10px] text-center font-heading tracking-wide">
               Limited availability · Charlotte & beyond
             </p>
           </div>
@@ -135,7 +135,7 @@ export default function SevenFrequency() {
           transition={{ delay: 0.9, duration: 1 }}
           className="mt-16 text-center"
         >
-          <p className="font-display text-2xl md:text-3xl text-cream/20 italic max-w-2xl mx-auto leading-relaxed">
+          <p className="font-display text-2xl md:text-3xl text-cream/50 italic max-w-2xl mx-auto leading-relaxed">
             &ldquo;When the photographer matches your frequency,
             the photos feel different.&rdquo;
           </p>

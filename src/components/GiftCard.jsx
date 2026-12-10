@@ -139,7 +139,7 @@ export default function GiftCard() {
               See the portfolio
             </Link>
             <span className="text-cream/20 mx-2">·</span>
-            <Link to="/#pricing-calculator" className="text-gold/70 hover:text-gold transition-colors">
+            <Link to="/#smart-booking" className="text-gold/70 hover:text-gold transition-colors">
               View session pricing
             </Link>
           </p>

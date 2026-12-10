@@ -1,10 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { HiChevronLeft, HiChevronRight, HiClock, HiCalendar } from 'react-icons/hi'
-
-const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-const MONTH_LABELS = ['January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December']
+import { HiChevronLeft, HiChevronRight, HiCalendar } from 'react-icons/hi'
 
 function formatDisplayTime(time24) {
   const [h, m] = time24.split(':').map(Number)
@@ -13,12 +9,14 @@ function formatDisplayTime(time24) {
   return `${h12}:${m.toString().padStart(2, '0')}${ampm}`
 }
 
-function formatEndTime(time24) {
+function formatEndTime(time24, durationHours = 2) {
   const [h, m] = time24.split(':').map(Number)
-  const endH = h + 2
+  const total = h * 60 + m + Math.round(durationHours * 60)
+  const endH = Math.floor(total / 60)
+  const endM = total % 60
   const ampm = endH >= 12 ? 'pm' : 'am'
   const h12 = endH % 12 || 12
-  return `${h12}:${m.toString().padStart(2, '0')}${ampm}`
+  return `${h12}:${endM.toString().padStart(2, '0')}${ampm}`
 }
 
 // How many days to show per page and how far out to allow booking
@@ -29,7 +27,7 @@ const MAX_DAYS_OUT = 365   // allow booking up to 1 year in advance
 // Standard session start slots (leaving room for session + wrap)
 const NODA_SLOTS = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00']
 
-export default function BookingCalendar({ onSelect, selectedDate, selectedTime, isStudio = false }) {
+export default function BookingCalendar({ onSelect, selectedDate, selectedTime, isStudio = false, duration = 2 }) {
   const today = new Date()
   today.setHours(0, 0, 0, 0)
 
@@ -44,6 +42,7 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [source, setSource] = useState('') // 'live' or 'mock'
+  const [pendingDate, setPendingDate] = useState('') // date picked, time not yet chosen
 
   // PAGE_DAYS window
   const viewDays = Array.from({ length: PAGE_DAYS }, (_, i) => {
@@ -56,7 +55,7 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
 
   useEffect(() => {
     fetchAvailability()
-  }, [viewStart])
+  }, [viewStart, duration])
 
   const generateAvailability = (days) => {
     const map = {}
@@ -65,7 +64,7 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
       const dateStr = day.toISOString().split('T')[0]
       if (isStudio) {
         // NoDa Art House: open every day 9am–9pm, all standard slots available
-        map[dateStr] = NODA_SLOTS
+        map[dateStr] = NODA_SLOTS.filter((t) => parseInt(t, 10) + duration <= 21)
       } else {
         // Generic outdoor/location sessions: Mon–Sat only, estimated slots
         if (dow === 0) continue
@@ -74,7 +73,8 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
         const count = dow === 6 ? (seed % 2 === 0 ? 2 : 3) : (seed % 3 === 0 ? 0 : seed % 3 === 1 ? 2 : 3)
         if (count === 0) { map[dateStr] = []; continue }
         const picked = allSlots.filter((_, i) => (seed + i) % Math.ceil(allSlots.length / count) === 0).slice(0, count)
-        map[dateStr] = picked.length ? picked : allSlots.slice(0, count)
+        map[dateStr] = (picked.length ? picked : allSlots.slice(0, count))
+          .filter((t) => parseInt(t, 10) + duration <= 20)
       }
     }
     return map
@@ -86,7 +86,7 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
     try {
       const startStr = viewStart.toISOString().split('T')[0]
       const endStr = viewEnd.toISOString().split('T')[0]
-      const res = await fetch(`/api/availability?start=${startStr}&end=${endStr}`)
+      const res = await fetch(`/api/availability?start=${startStr}&end=${endStr}&duration=${duration}`)
       if (!res.ok) throw new Error('Failed to fetch availability')
       const data = await res.json()
       const map = {}
@@ -95,6 +95,10 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
       }
       setAvailability(map)
       setSource(data.source || 'live')
+      // A new session length can make the chosen time impossible; clear it
+      if (selectedDate && selectedTime && map[selectedDate] && !map[selectedDate].includes(selectedTime)) {
+        onSelect({ date: '', time: '' })
+      }
     } catch {
       // No live API — show NoDa hours or estimated outdoor slots
       setAvailability(generateAvailability(viewDays))
@@ -122,11 +126,21 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
   const canGoBack = viewStart > tomorrow
   const canGoForward = viewEnd < maxDate
 
-  const handleSelectSlot = (dateStr, time) => {
-    onSelect({ date: dateStr, time })
+  const handleSelectDate = (dateStr) => {
+    setPendingDate(dateStr)
+    onSelect({ date: '', time: '' })
   }
 
-  const selectedKey = selectedDate && selectedTime ? `${selectedDate}-${selectedTime}` : null
+  const openDates = viewDays
+    .filter((day) => day.getDay() !== 0)
+    .map((day) => day.toISOString().split('T')[0])
+    .filter((dateStr) => availability[dateStr]?.length > 0)
+
+  const chosenDate = pendingDate || selectedDate || ''
+  const activeDate = openDates.includes(chosenDate) ? chosenDate : ''
+
+  const labelClass = 'block font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 mb-2'
+  const selectClass = 'w-full bg-ink border border-cream/20 text-cream text-sm px-3 py-3 focus:border-gold focus:outline-none disabled:opacity-40'
 
   return (
     <div className="w-full">
@@ -148,7 +162,7 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
             </span>
           )}
           {source === 'mock' && (
-            <span className="font-heading text-[9px] tracking-[0.1em] uppercase text-cream/20 border border-cream/10 px-2 py-0.5">
+            <span className="font-heading text-[9px] tracking-[0.1em] uppercase text-cream/50 border border-cream/10 px-2 py-0.5">
               Estimated
             </span>
           )}
@@ -158,7 +172,7 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
             type="button"
             onClick={goBack}
             disabled={!canGoBack || loading}
-            className="p-1.5 border border-cream/10 text-cream/40 hover:border-gold/30 hover:text-gold transition-colors disabled:opacity-20 disabled:cursor-not-allowed"
+            className="p-1.5 border border-cream/20 text-cream/70 hover:border-gold/50 hover:text-gold transition-colors disabled:opacity-20 disabled:cursor-not-allowed"
           >
             <HiChevronLeft className="w-4 h-4" />
           </button>
@@ -166,7 +180,7 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
             type="button"
             onClick={goForward}
             disabled={loading || !canGoForward}
-            className="p-1.5 border border-cream/10 text-cream/40 hover:border-gold/30 hover:text-gold transition-colors disabled:opacity-20 disabled:cursor-not-allowed"
+            className="p-1.5 border border-cream/20 text-cream/70 hover:border-gold/50 hover:text-gold transition-colors disabled:opacity-20 disabled:cursor-not-allowed"
           >
             <HiChevronRight className="w-4 h-4" />
           </button>
@@ -174,7 +188,7 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
       </div>
 
       {/* Date range label */}
-      <p className="font-heading text-[9px] tracking-[0.2em] uppercase text-cream/20 mb-4">
+      <p className="font-heading text-[9px] tracking-[0.2em] uppercase text-cream/50 mb-4">
         {viewStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} —{' '}
         {viewEnd.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
       </p>
@@ -188,81 +202,53 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
       )}
 
       {error && (
-        <p className="text-cream/30 text-xs font-body mb-4 border border-cream/10 p-3">{error}</p>
+        <p className="text-cream/60 text-xs font-body mb-4 border border-cream/10 p-3">{error}</p>
+      )}
+
+      {!loading && openDates.length === 0 && (
+        <p className="text-cream/60 text-sm font-body border border-cream/10 p-3">
+          No open times in these dates. Use the arrows to see more.
+        </p>
+      )}
+
+      {!loading && openDates.length > 0 && (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="block">
+            <span className={labelClass}>Date</span>
+            <select value={activeDate} onChange={(e) => handleSelectDate(e.target.value)} className={selectClass}>
+              <option value="">Select a date</option>
+              {openDates.map((dateStr) => (
+                <option key={dateStr} value={dateStr}>
+                  {new Date(dateStr + 'T12:00:00').toLocaleDateString('en-US', {
+                    weekday: 'short', month: 'short', day: 'numeric'
+                  })}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block">
+            <span className={labelClass}>Time</span>
+            <select
+              value={activeDate === selectedDate ? selectedTime || '' : ''}
+              onChange={(e) => onSelect(e.target.value ? { date: activeDate, time: e.target.value } : { date: '', time: '' })}
+              disabled={!activeDate}
+              className={selectClass}
+            >
+              <option value="">{activeDate ? 'Select a time' : 'Pick a date first'}</option>
+              {(availability[activeDate] || []).map((time) => (
+                <option key={time} value={time}>
+                  {formatDisplayTime(time)} – {formatEndTime(time, duration)}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       )}
 
       {!loading && (
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={viewStart.toISOString()}
-            initial={{ opacity: 0, x: 10 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -10 }}
-            transition={{ duration: 0.2 }}
-            className="space-y-2"
-          >
-            {viewDays.map((day) => {
-              const dateStr = day.toISOString().split('T')[0]
-              const slots = availability[dateStr] || []
-              const isToday = day.toDateString() === today.toDateString()
-              const dow = day.getDay()
-              const isSunday = dow === 0
-
-              if (isSunday) return null
-
-              return (
-                <div key={dateStr} className="border border-cream/10 hover:border-cream/20 transition-colors">
-                  {/* Day header */}
-                  <div className="flex items-center justify-between px-4 py-2 border-b border-cream/5">
-                    <div className="flex items-center gap-3">
-                      <span className="font-heading text-[9px] tracking-[0.2em] uppercase text-cream/30">
-                        {DAY_LABELS[dow]}
-                      </span>
-                      <span className="font-display text-sm text-cream/70">
-                        {MONTH_LABELS[day.getMonth()].slice(0, 3)} {day.getDate()}
-                      </span>
-                    </div>
-                    {slots.length === 0 && !loading && (
-                      <span className="font-heading text-[9px] tracking-[0.1em] uppercase text-cream/15">
-                        Unavailable
-                      </span>
-                    )}
-                    {slots.length > 0 && (
-                      <span className="font-heading text-[9px] tracking-[0.1em] uppercase text-gold/40">
-                        {slots.length} slot{slots.length !== 1 ? 's' : ''}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Time slots */}
-                  {slots.length > 0 && (
-                    <div className="flex flex-wrap gap-2 p-3">
-                      {slots.map((time) => {
-                        const key = `${dateStr}-${time}`
-                        const isSelected = selectedKey === key
-                        return (
-                          <button
-                            key={time}
-                            type="button"
-                            onClick={() => handleSelectSlot(dateStr, time)}
-                            className={`flex items-center gap-1.5 px-3 py-2 border font-heading text-[10px] tracking-[0.1em] transition-all duration-200 ${
-                              isSelected
-                                ? 'border-gold bg-gold text-ink'
-                                : 'border-cream/10 text-cream/50 hover:border-gold/50 hover:text-gold'
-                            }`}
-                          >
-                            <HiClock className="w-3 h-3" />
-                            {formatDisplayTime(time)} – {formatEndTime(time)}
-                          </button>
-                        )
-                      })}
-                    </div>
-                  )}
-                </div>
-              )
-            })}
-          </motion.div>
-        </AnimatePresence>
+        <p className="mt-3 text-cream/60 text-xs font-body">
+          Need a Sunday? <a href="#contact" className="text-gold hover:text-gold-light underline underline-offset-4">Send me a message</a> and I&apos;ll see what I can do.
+        </p>
       )}
 
       {/* Selected slot summary */}
@@ -279,13 +265,13 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
                 weekday: 'long', month: 'long', day: 'numeric'
               })}
               {' · '}
-              {formatDisplayTime(selectedTime)} – {formatEndTime(selectedTime)}
+              {formatDisplayTime(selectedTime)} – {formatEndTime(selectedTime, duration)}
             </p>
           </div>
           <button
             type="button"
-            onClick={() => onSelect({ date: '', time: '' })}
-            className="text-cream/20 hover:text-cream/50 text-xs transition-colors"
+            onClick={() => handleSelectDate('')}
+            className="text-cream/60 hover:text-gold text-xs transition-colors"
           >
             Clear
           </button>
