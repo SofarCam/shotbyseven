@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { HiX } from 'react-icons/hi'
 import { Link } from 'react-router-dom'
 import { upcomingMiniDates, formatMiniDate } from '../holidayMinis'
+import { upcomingValentineDates } from '../valentineMinis'
 
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December']
 
@@ -27,6 +28,8 @@ export default function UrgencyBanner() {
   const nextMini = upcomingMiniDates()[0]
   const holidaySeason = Boolean(nextMini) || new Date().getMonth() >= 9
 
+  const nextValentine = upcomingValentineDates()[0]
+
   return (
     <AnimatePresence>
       {!dismissed && (
@@ -38,7 +41,15 @@ export default function UrgencyBanner() {
           className="overflow-hidden"
         >
           <div className="relative bg-gold/10 border-y border-gold/20 py-3 px-6 text-center">
-            {holidaySeason ? (
+            {nextValentine && !nextMini ? (
+              <Link
+                to="/valentine-minis"
+                className="font-heading text-[11px] tracking-[0.2em] uppercase text-gold hover:text-gold-light transition-colors"
+              >
+                Valentine&apos;s Minis · {formatMiniDate(nextValentine)}
+                <span className="hidden sm:inline"> &nbsp;·&nbsp; Save your spot</span>
+              </Link>
+            ) : holidaySeason ? (
               <Link
                 to="/holiday-minis"
                 className="font-heading text-[11px] tracking-[0.2em] uppercase text-gold hover:text-gold-light transition-colors"

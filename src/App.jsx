@@ -43,6 +43,7 @@ const GiftCard     = lazy(() => import('./components/GiftCard'))
 const Branding     = lazy(() => import('./components/Branding'))
 const Creators     = lazy(() => import('./components/Creators'))
 const HolidayMinis = lazy(() => import('./components/HolidayMinis'))
+const ValentineMinis = lazy(() => import('./components/ValentineMinis'))
 const PrivacyPolicy = lazy(() => import('./components/legal/PrivacyPolicy'))
 const TermsOfService = lazy(() => import('./components/legal/TermsOfService'))
 const AccessibilityStatement = lazy(() => import('./components/legal/AccessibilityStatement'))
@@ -198,6 +199,10 @@ function App() {
       <Route
         path="/holiday-minis"
         element={<Suspense fallback={<PageLoader />}><HolidayMinis /></Suspense>}
+      />
+      <Route
+        path="/valentine-minis"
+        element={<Suspense fallback={<PageLoader />}><ValentineMinis /></Suspense>}
       />
       <Route
         path="/privacy"
