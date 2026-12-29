@@ -21,6 +21,9 @@ const CHECKOUT = {
   membership: import.meta.env.VITE_STRIPE_MEMBERSHIP_URL,
   motion: import.meta.env.VITE_STRIPE_MOTION_URL,
   reels: import.meta.env.VITE_STRIPE_REELS_URL,
+  starter: import.meta.env.VITE_STRIPE_STARTER_URL,
+  starterPortfolio: import.meta.env.VITE_STRIPE_STARTER_PORTFOLIO_URL,
+  starterBrand: import.meta.env.VITE_STRIPE_STARTER_BRAND_URL,
 }
 
 const offers = [
@@ -76,7 +79,83 @@ const addOns = [
   { id: 'reels', name: '3 Reels', price: '+$200', desc: '3 fully edited vertical reels filmed during your session, cut to music with captions.' },
 ]
 
+// Creator Starter Session: portfolio day for new UGC creators and models.
+const starterTiers = [
+  {
+    id: 'starter',
+    name: 'Starter',
+    price: '$295',
+    pitch: 'Your first real set. Enough to update your profile and send your first pitches.',
+    includes: [
+      '1 hour in the studio',
+      '2 looks',
+      'Model digitals: front, side, full body, headshot',
+      '15 edited photos',
+      '1 short vertical video',
+      '1 product or prop',
+      'Delivered in 5 days',
+    ],
+    cta: 'Book Starter',
+  },
+  {
+    id: 'starterPortfolio',
+    name: 'Portfolio',
+    price: '$495',
+    pitch: 'Everything brands ask a new creator for: a clean headshot, product shots, and video of you on camera.',
+    includes: [
+      '2 hours in the studio',
+      '3 looks',
+      'Model digitals: front, side, full body, headshot',
+      '30 edited photos',
+      '3 short vertical videos',
+      '2 products or props',
+      'Comp card layout, front and back',
+      'Delivered in 7 days',
+    ],
+    cta: 'Book Portfolio',
+    featured: true,
+  },
+  {
+    id: 'starterBrand',
+    name: 'Brand-Ready',
+    price: '$850',
+    pitch: 'A full portfolio day. Leave with a sample for every kind of brand you want to work with.',
+    includes: [
+      '4 hours in the studio',
+      '5 looks',
+      'Model digitals: front, side, full body, headshot',
+      '45 edited photos',
+      '6 short vertical videos with captions',
+      'Up to 4 products or props',
+      'Comp card layout, front and back',
+      'Delivered in 10 days',
+    ],
+    cta: 'Book Brand-Ready',
+  },
+]
+
+const starterAddOns = [
+  { name: 'Extra edited photo', price: '$20 each' },
+  { name: 'Extra short video', price: '$75 each' },
+  { name: 'Extra look', price: '$50' },
+  { name: 'Rush delivery in 72 hours', price: '$100' },
+]
+
+const starterBring = [
+  { title: 'Outfits', text: 'A plain fitted look for digitals (solid top, fitted jeans, no logos), an everyday look, and a dressed-up look. Steamed, on hangers.' },
+  { title: 'Products', text: 'The products you want to work with: skincare, a drink, tech, a bag. Real products in your hands make the best UGC samples.' },
+  { title: 'You', text: 'Hair and makeup done, or bring your artist. Plus two or three lines about a product you love, for your talking video.' },
+]
+
 const faqs = [
+  {
+    q: 'What is the Creator Starter Session?',
+    a: 'A portfolio day for people starting out in UGC, content creation or modeling. You book the studio, bring your looks and a product, and leave with model digitals, headshots, product shots and short videos you can send to brands. Studio time is included.',
+  },
+  {
+    q: 'How do I book a Starter Session?',
+    a: 'Pick your package and send a request. A $100 deposit holds your date and comes off your total; the rest is due on shoot day. Under 18? A parent or guardian stays for the whole session.',
+  },
   {
     q: 'Where do sessions happen?',
     a: 'Studio A at NoDa Art House (3109 Cullman Ave, Charlotte) or on location around Charlotte. Studio time on regular sessions is billed separately at $60/hr.',
@@ -151,7 +230,7 @@ function FAQItem({ item }) {
   )
 }
 
-const REQUEST_TYPES = ['Creator Mini', 'The 777', 'Creator Membership', 'Collab application']
+const REQUEST_TYPES = ['Starter Session: Starter', 'Starter Session: Portfolio', 'Starter Session: Brand-Ready', 'Creator Mini', 'The 777', 'Creator Membership', 'Collab application']
 const AUDIENCE_SIZES = ['Under 1K', '1K–5K', '5K–20K', '20K–100K', '100K+']
 
 function RequestForm() {
@@ -287,7 +366,7 @@ export default function Creators() {
   useSEO({
     title: 'Content Creator Photography & Video in Charlotte | Shot by Seven',
     description:
-      'Photo and short-form video for content creators in Charlotte, NC. Creator Minis from $149, The 777 editorial experience, and a monthly Creator Membership with captions written in your voice.',
+      'Photo and short-form video for content creators in Charlotte, NC. Creator Minis from $149, Creator Starter Sessions for new UGC creators and models from $295, The 777 editorial experience, and a monthly Creator Membership with captions written in your voice.',
     path: '/creators',
     breadcrumbs: BREADCRUMBS,
   })
@@ -344,6 +423,12 @@ export default function Creators() {
               className="inline-flex items-center gap-2 px-8 py-4 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.25em] uppercase hover:border-gold/50 hover:text-cream transition-all"
             >
               Apply to Collab
+            </a>
+            <a
+              href="#starter"
+              className="inline-flex items-center gap-2 px-8 py-4 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.25em] uppercase hover:border-gold/50 hover:text-cream transition-all"
+            >
+              New Creator? Start Here
             </a>
           </motion.div>
         </section>
@@ -409,6 +494,75 @@ export default function Creators() {
                   </div>
                 ))}
               </div>
+            </Section>
+          </div>
+        </section>
+
+        {/* Creator Starter Session */}
+        <section id="starter" className="py-24 px-6 lg:px-12 max-w-6xl mx-auto scroll-mt-24">
+          <Section className="mb-14 max-w-3xl">
+            <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-4">New to UGC or Modeling?</p>
+            <h2 className="font-display text-4xl lg:text-5xl font-bold text-cream mb-6">Creator Starter Session</h2>
+            <p className="text-cream/50 font-body leading-relaxed">
+              Book the studio, bring your looks and a product, and leave with a portfolio you can pitch brands with: model digitals, headshots, product shots and short videos. Studio time is included.
+            </p>
+          </Section>
+          <div className="grid lg:grid-cols-3 gap-6">
+            {starterTiers.map((t, i) => (
+              <motion.div
+                key={t.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.6 }}
+                className={`flex flex-col p-8 border ${t.featured ? 'border-gold/40 bg-gold/5' : 'border-cream/10'}`}
+              >
+                {t.featured && (
+                  <span className="self-start font-heading text-[9px] tracking-[0.15em] uppercase text-ink bg-gold px-2 py-0.5 mb-4">
+                    Most Booked
+                  </span>
+                )}
+                <h3 className="font-display text-2xl font-bold text-cream mb-1">{t.name}</h3>
+                <p className="font-display text-4xl font-bold text-cream mt-3 mb-5">{t.price}</p>
+                <p className="text-cream/50 text-sm leading-relaxed font-body mb-6">{t.pitch}</p>
+                <ul className="space-y-2 text-sm font-body text-cream/60 mb-8 flex-1">
+                  {t.includes.map((item) => (
+                    <li key={item} className="flex gap-2">
+                      <span className="text-gold">✦</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <CheckoutButton id={t.id} featured={t.featured}>{t.cta}</CheckoutButton>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-10 mt-14">
+            <Section>
+              <h3 className="font-display text-2xl font-bold text-cream mb-6">What to Bring</h3>
+              <div className="space-y-5">
+                {starterBring.map((b) => (
+                  <div key={b.title}>
+                    <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-gold mb-1">{b.title}</p>
+                    <p className="text-cream/50 text-sm font-body leading-relaxed">{b.text}</p>
+                  </div>
+                ))}
+              </div>
+            </Section>
+            <Section>
+              <h3 className="font-display text-2xl font-bold text-cream mb-6">Add-ons</h3>
+              <div className="border-t border-cream/10">
+                {starterAddOns.map((a) => (
+                  <div key={a.name} className="flex items-baseline justify-between py-3 border-b border-cream/10">
+                    <p className="text-cream/70 text-sm font-body">{a.name}</p>
+                    <p className="font-display text-lg font-bold text-gold">{a.price}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-cream/35 text-xs font-body mt-5 leading-relaxed">
+                Every package includes a 15-minute planning call and an online gallery. A $100 deposit holds your date and comes off your total. Under 18? A parent or guardian stays for the whole session.
+              </p>
             </Section>
           </div>
         </section>
