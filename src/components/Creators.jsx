@@ -519,7 +519,7 @@ export default function Creators() {
               >
                 {t.featured && (
                   <span className="self-start font-heading text-[9px] tracking-[0.15em] uppercase text-ink bg-gold px-2 py-0.5 mb-4">
-                    Most Booked
+                    Recommended
                   </span>
                 )}
                 <h3 className="font-display text-2xl font-bold text-cream mb-1">{t.name}</h3>
