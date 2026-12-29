@@ -72,7 +72,8 @@ const offers = [
 
 const addOns = [
   { id: 'motion', name: 'Motion', price: '+$75', desc: '5 raw vertical clips from your session: ready to cut into reels in CapCut.' },
-  { id: 'reels', name: 'Reel Pack', price: '+$195', desc: '3 fully edited vertical reels, cut to music with captions.' },
+  { id: 'reel', name: 'Single Reel', price: '+$100', desc: '1 fully edited vertical reel filmed during your session, cut to music with captions.' },
+  { id: 'reels', name: '3 Reels', price: '+$200', desc: '3 fully edited vertical reels filmed during your session, cut to music with captions.' },
 ]
 
 const faqs = [
@@ -90,7 +91,7 @@ const faqs = [
   },
   {
     q: 'Can I add video to a single session?',
-    a: 'Yes. Add Motion for raw vertical clips you edit yourself, or the Reel Pack for finished reels.',
+    a: 'Yes. Add Motion for raw vertical clips you edit yourself, a Single Reel for $100, or 3 finished reels for $200.',
   },
   {
     q: 'Do you do free collabs?',
@@ -396,7 +397,7 @@ export default function Creators() {
                 <HiFilm className="text-gold text-xl" />
                 <h3 className="font-display text-2xl font-bold text-cream">Add Video to Any Session</h3>
               </div>
-              <div className="grid sm:grid-cols-2 gap-5">
+              <div className="grid sm:grid-cols-3 gap-5">
                 {addOns.map((a) => (
                   <div key={a.id} className="border border-cream/10 p-6 flex flex-col">
                     <div className="flex items-baseline justify-between mb-2">
