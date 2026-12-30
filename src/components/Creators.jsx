@@ -26,21 +26,16 @@ const CHECKOUT = {
   starterBrand: import.meta.env.VITE_STRIPE_STARTER_BRAND_URL,
 }
 
+// Client promise shown under the packages and in the FAQ.
+const GUARANTEE =
+  "Love your photos, or I'll reshoot one look free within 30 days of your gallery delivery."
+
 const offers = [
-  {
-    id: 'mini',
-    icon: HiCamera,
-    name: 'Creator Mini',
-    price: '$149',
-    cadence: 'one session',
-    pitch: 'A fast refresh for your feed. Walk in, get directed, walk out with a new set.',
-    includes: ['30-minute session', '15 edited photos', '1 look', 'Online gallery within 7 days'],
-    cta: 'Book a Creator Mini',
-  },
   {
     id: 'seven77',
     icon: HiSparkles,
     name: 'The 777',
+    outcome: 'A month of brand-level content from one day',
     price: '$1,777',
     cadence: 'one session · only 7 booked a month',
     pitch: 'The signature experience: a full editorial shoot plus a month of content written in your voice.',
@@ -63,6 +58,8 @@ const offers = [
     id: 'membership',
     icon: HiRefresh,
     name: 'Creator Membership',
+    outcome: 'Never run out of content again',
+    founding: 'Founding offer: the first 5 members keep $597 a month for as long as they stay.',
     price: '$597',
     cadence: 'per month · 3-month minimum',
     pitch: 'Fresh content every month without thinking about it. For creators who post constantly.',
@@ -79,6 +76,17 @@ const offers = [
     ],
     cta: 'Start a Membership',
   },
+  {
+    id: 'mini',
+    icon: HiCamera,
+    name: 'Creator Mini',
+    outcome: 'A fresh set for your feed, fast',
+    price: '$149',
+    cadence: 'one session',
+    pitch: 'A fast refresh for your feed. Walk in, get directed, walk out with a new set.',
+    includes: ['30-minute session', '15 edited photos', '1 look', 'Online gallery within 7 days'],
+    cta: 'Book a Creator Mini',
+  },
 ]
 
 const addOns = [
@@ -92,6 +100,7 @@ const starterTiers = [
   {
     id: 'starter',
     name: 'Starter',
+    outcome: 'Your first pitch-ready set',
     price: '$295',
     pitch: 'Your first real set. Enough to update your profile and send your first pitches.',
     includes: [
@@ -108,6 +117,7 @@ const starterTiers = [
   {
     id: 'starterPortfolio',
     name: 'Portfolio',
+    outcome: 'The portfolio brands ask for',
     price: '$495',
     pitch: 'Everything brands ask a new creator for: a clean headshot, product shots, and video of you on camera.',
     includes: [
@@ -126,6 +136,7 @@ const starterTiers = [
   {
     id: 'starterBrand',
     name: 'Brand-Ready',
+    outcome: 'A sample for every brand you want',
     price: '$850',
     pitch: 'A full portfolio day. Leave with a sample for every kind of brand you want to work with.',
     includes: [
@@ -189,7 +200,11 @@ const faqs = [
   },
   {
     q: 'How does the membership work?',
-    a: 'You\'re billed monthly with a 3-month minimum. Each month we book two 1-hour shoots, and your photos, reels, and captions arrive together. After three months it continues month to month until you cancel.',
+    a: 'You\'re billed monthly with a 3-month minimum. Each month we book two 1-hour shoots, and your photos, reels, and captions arrive together. After three months it continues month to month until you cancel. The first 5 founding members keep $597 a month for as long as they stay.',
+  },
+  {
+    q: "What if I don't love my photos?",
+    a: GUARANTEE + ' Tell me what missed, and we plan the reshoot together.',
   },
   {
     q: 'Can I add video to a single session?',
@@ -509,9 +524,15 @@ export default function Creators() {
                       </span>
                     )}
                     <Icon className="text-gold text-2xl mb-5" />
-                    <h3 className="font-display text-2xl font-bold text-cream mb-1">{o.name}</h3>
+                    <p className="font-display italic text-xl text-gold leading-snug mb-2">{o.outcome}</p>
+                    <h3 className="font-heading text-xs tracking-[0.2em] uppercase text-cream/70 mb-1">{o.name}</h3>
                     <p data-price="" className="font-display text-4xl font-bold text-cream mt-3">{o.price}</p>
                     <p className="font-heading text-[10px] tracking-[0.15em] uppercase text-cream/30 mb-5">{o.cadence}</p>
+                    {o.founding && (
+                      <p className="border border-gold/40 bg-gold/10 text-gold text-xs font-body leading-relaxed px-3 py-2 mb-5">
+                        {o.founding}
+                      </p>
+                    )}
                     <p className="text-cream/50 text-sm leading-relaxed font-body mb-6">{o.pitch}</p>
                     <ul className="space-y-2 text-sm font-body text-cream/60 mb-8 flex-1">
                       {o.includes.map((item) => (
@@ -525,6 +546,12 @@ export default function Creators() {
                   </div>
                 )
               })}
+            </div>
+
+            {/* Guarantee */}
+            <div data-fade="" className="mt-10 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 border border-gold/30 px-6 py-5">
+              <p className="font-heading text-[10px] tracking-[0.25em] uppercase text-gold shrink-0">The Seven Guarantee</p>
+              <p className="text-cream/70 text-sm font-body leading-relaxed">{GUARANTEE}</p>
             </div>
 
             {/* Add-ons */}
@@ -571,7 +598,8 @@ export default function Creators() {
                     Recommended
                   </span>
                 )}
-                <h3 className="font-display text-2xl font-bold text-cream mb-1">{t.name}</h3>
+                <p className="font-display italic text-xl text-gold leading-snug mb-2">{t.outcome}</p>
+                <h3 className="font-heading text-xs tracking-[0.2em] uppercase text-cream/70 mb-1">{t.name}</h3>
                 <p data-price="" className="font-display text-4xl font-bold text-cream mt-3 mb-5">{t.price}</p>
                 <p className="text-cream/50 text-sm leading-relaxed font-body mb-6">{t.pitch}</p>
                 <ul className="space-y-2 text-sm font-body text-cream/60 mb-8 flex-1">
