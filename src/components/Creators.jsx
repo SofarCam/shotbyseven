@@ -41,16 +41,19 @@ const offers = [
     id: 'seven77',
     icon: HiSparkles,
     name: 'The 777',
-    price: '$777',
-    cadence: 'one session',
+    price: '$1,777',
+    cadence: 'one session · only 7 booked a month',
     pitch: 'The signature experience: a full editorial shoot plus a month of content written in your voice.',
     includes: [
-      '15-min pre-shoot alignment call',
-      '90-minute session, studio or outdoor',
-      '77 images to choose from',
-      '7 fully retouched selects',
-      '30 days of captions in your voice',
-      '7-day delivery',
+      '30-min creative call and custom moodboard',
+      'Half-day editorial shoot (4 hrs), studio plus one location',
+      'Up to 5 looks',
+      '77 edited images',
+      '7 high-end retouched selects',
+      '7 edited vertical reels',
+      'Behind-the-scenes clip',
+      '30 days of captions in your voice and a posting calendar',
+      'Sneak peeks in 72 hours, full gallery in 7 days',
     ],
     cta: 'Book The 777',
     featured: true,
@@ -485,7 +488,7 @@ export default function Creators() {
                     {o.featured && <Sheen />}
                     {o.featured && (
                       <span className="self-start font-heading text-[9px] tracking-[0.15em] uppercase text-ink bg-gold px-2 py-0.5 mb-4">
-                        Signature
+                        Signature · Limited
                       </span>
                     )}
                     <Icon className="text-gold text-2xl mb-5" />
