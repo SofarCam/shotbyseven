@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useInView } from 'framer-motion'
+import useCreatorsMotion, { animateAnswer } from '../hooks/useCreatorsMotion'
 import { HiArrowRight, HiCamera, HiFilm, HiSparkles, HiRefresh } from 'react-icons/hi'
 import useSEO from '../hooks/useSEO'
 import Navbar from './Navbar'
@@ -178,54 +178,84 @@ const faqs = [
   },
 ]
 
-function Section({ children, className = '' }) {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-80px' })
+// Motion is applied by useCreatorsMotion through these data attributes:
+// `head` blocks get the eyebrow + masked line reveal, others simply rise in.
+function Section({ children, className = '', head = false }) {
+  const motionProps = head ? { 'data-head': '' } : { 'data-fade': '' }
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 30 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7 }}
-      className={className}
-    >
+    <div {...motionProps} className={className}>
       {children}
-    </motion.div>
+    </div>
+  )
+}
+
+const ARROW = 'transition-transform duration-300 group-hover:translate-x-1'
+const CARD_HOVER =
+  'transition-[translate,border-color,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-[0_24px_60px_-32px_rgba(212,160,74,0.55)]'
+
+// A soft diagonal light that sweeps across featured cards, like a reflection
+// sliding over a print. Purely decorative.
+function Sheen() {
+  return (
+    <span
+      aria-hidden="true"
+      data-sheen=""
+      className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-gold/15 to-transparent"
+      style={{ transform: 'translateX(-120%)' }}
+    />
   )
 }
 
 function CheckoutButton({ id, children, featured }) {
   const url = CHECKOUT[id]
-  const className = `inline-flex items-center justify-center gap-2 w-full px-6 py-3.5 font-heading text-xs tracking-[0.2em] uppercase transition-colors ${
+  const className = `group relative inline-flex items-center justify-center gap-2 w-full px-6 py-3.5 font-heading text-xs tracking-[0.2em] uppercase transition-colors ${
     featured ? 'bg-gold text-ink hover:bg-gold/90' : 'border border-cream/20 text-cream/80 hover:border-gold/50 hover:text-cream'
   }`
   if (url) {
     return (
       <a href={url} target="_blank" rel="noopener noreferrer" className={className}>
-        {children} <HiArrowRight />
+        {children} <HiArrowRight className={ARROW} />
       </a>
     )
   }
   return (
     <a href="#request" className={className}>
-      {children} <HiArrowRight />
+      {children} <HiArrowRight className={ARROW} />
     </a>
   )
 }
 
-function FAQItem({ item }) {
+function FAQItem({ item, index }) {
   const [open, setOpen] = useState(false)
+  const answerRef = useRef(null)
+  const first = useRef(true)
+  useEffect(() => {
+    if (first.current) {
+      first.current = false
+      return
+    }
+    animateAnswer(answerRef.current, open)
+  }, [open])
+  const id = `faq-answer-${index}`
   return (
-    <div className="border-b border-cream/10 last:border-b-0">
+    <div data-fade="" className="border-b border-cream/10 last:border-b-0">
       <button
         onClick={() => setOpen(!open)}
         aria-expanded={open}
+        aria-controls={id}
         className="w-full flex items-center justify-between py-5 gap-4 text-left group"
       >
         <span className="font-heading text-sm tracking-wide text-cream/80 group-hover:text-cream transition-colors">{item.q}</span>
         <span className="shrink-0 text-gold/60 group-hover:text-gold transition-colors text-lg">{open ? '−' : '+'}</span>
       </button>
-      {open && <p className="pb-5 text-cream/50 text-sm leading-relaxed font-body">{item.a}</p>}
+      <div
+        id={id}
+        ref={answerRef}
+        className="overflow-hidden"
+        style={{ height: 0, opacity: 0, visibility: 'hidden' }}
+      >
+        <p className="pb-5 text-cream/50 text-sm leading-relaxed font-body">{item.a}</p>
+      </div>
     </div>
   )
 }
@@ -309,7 +339,7 @@ function RequestForm() {
   const labelClass = 'block font-heading text-[10px] tracking-[0.2em] uppercase text-cream/40 mb-1'
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form data-fade="" onSubmit={handleSubmit} className="space-y-6">
       <div className="grid sm:grid-cols-2 gap-6">
         <div>
           <label htmlFor="cr-name" className={labelClass}>Name</label>
@@ -350,9 +380,10 @@ function RequestForm() {
       <button
         type="submit"
         disabled={sending}
-        className="inline-flex items-center gap-2 px-10 py-4 bg-gold text-ink font-heading text-xs tracking-[0.25em] uppercase hover:bg-gold/90 transition-colors disabled:opacity-50"
+        data-magnetic=""
+        className="group inline-flex items-center gap-2 px-10 py-4 bg-gold text-ink font-heading text-xs tracking-[0.25em] uppercase hover:bg-gold/90 transition-colors disabled:opacity-50"
       >
-        {sending ? 'Sending...' : 'Send Request'} <HiArrowRight />
+        {sending ? 'Sending...' : 'Send Request'} <HiArrowRight className={ARROW} />
       </button>
       <p className="text-cream/25 text-xs font-body">
         By submitting, you agree to be contacted about your request. See our{' '}
@@ -371,87 +402,84 @@ export default function Creators() {
     breadcrumbs: BREADCRUMBS,
   })
 
+  const pageRef = useRef(null)
+  useCreatorsMotion(pageRef)
+
   return (
     <>
       <CustomCursor />
       <FilmGrain />
       <Navbar />
 
-      <main className="bg-ink min-h-screen text-cream">
+      <main ref={pageRef} className="bg-ink min-h-screen text-cream">
         {/* Hero */}
-        <section className="relative pt-40 pb-24 px-6 lg:px-12 max-w-6xl mx-auto">
+        <section data-hero="" className="relative pt-40 pb-24 px-6 lg:px-12 max-w-6xl mx-auto">
+          <div data-hero-inner="">
           <Breadcrumbs items={BREADCRUMBS} />
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+          <p
+            data-hero-eyebrow=""
             className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-5"
           >
             Charlotte, NC · For Content Creators
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-cream leading-[1.05] mb-8 max-w-4xl"
+          </p>
+          <h1
+            data-hero-title=""
+            className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-cream leading-[1.05] mb-6 max-w-4xl"
           >
             Content That Looks Like<br />
             <span className="italic text-gold">You Made It Big</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
+          </h1>
+          <span aria-hidden="true" data-hero-rule="" className="block h-px w-32 bg-gold/60 mb-8" />
+          <p
+            data-hero-lede=""
             className="text-cream/50 text-lg leading-relaxed max-w-2xl mb-10 font-body"
           >
             Editorial photos, vertical video, and captions written in your voice, built for creators who post a lot and want every post to hit. Book one session or get fresh content every month.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4"
-          >
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4">
             <a
               href="#offers"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gold text-ink font-heading text-xs tracking-[0.25em] uppercase hover:bg-gold/90 transition-colors"
+              data-hero-cta=""
+              data-magnetic=""
+              className="group inline-flex items-center gap-2 px-8 py-4 bg-gold text-ink font-heading text-xs tracking-[0.25em] uppercase hover:bg-gold/90 transition-colors"
             >
-              See Packages <HiArrowRight />
+              See Packages <HiArrowRight className={ARROW} />
             </a>
             <a
               href="#collabs"
+              data-hero-cta=""
               className="inline-flex items-center gap-2 px-8 py-4 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.25em] uppercase hover:border-gold/50 hover:text-cream transition-all"
             >
               Apply to Collab
             </a>
             <a
               href="#starter"
+              data-hero-cta=""
               className="inline-flex items-center gap-2 px-8 py-4 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.25em] uppercase hover:border-gold/50 hover:text-cream transition-all"
             >
               New Creator? Start Here
             </a>
-          </motion.div>
+          </div>
+          </div>
         </section>
 
         {/* Offers */}
         <section id="offers" className="py-24 bg-warm-black scroll-mt-24">
           <div className="max-w-6xl mx-auto px-6 lg:px-12">
-            <Section className="mb-14">
+            <Section head className="mb-14">
               <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-4">Packages</p>
               <h2 className="font-display text-4xl lg:text-5xl font-bold text-cream">Pick Your Level</h2>
             </Section>
-            <div className="grid lg:grid-cols-3 gap-6">
-              {offers.map((o, i) => {
+            <div data-deck="" className="grid lg:grid-cols-3 gap-6">
+              {offers.map((o) => {
                 const Icon = o.icon
                 return (
-                  <motion.div
+                  <div
                     key={o.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1, duration: 0.6 }}
-                    className={`flex flex-col p-8 border ${o.featured ? 'border-gold/40 bg-gold/5' : 'border-cream/10'}`}
+                    data-card=""
+                    className={`relative overflow-hidden flex flex-col p-8 border ${CARD_HOVER} ${o.featured ? 'border-gold/40 bg-gold/5' : 'border-cream/10'}`}
                   >
+                    {o.featured && <Sheen />}
                     {o.featured && (
                       <span className="self-start font-heading text-[9px] tracking-[0.15em] uppercase text-ink bg-gold px-2 py-0.5 mb-4">
                         Signature
@@ -459,7 +487,7 @@ export default function Creators() {
                     )}
                     <Icon className="text-gold text-2xl mb-5" />
                     <h3 className="font-display text-2xl font-bold text-cream mb-1">{o.name}</h3>
-                    <p className="font-display text-4xl font-bold text-cream mt-3">{o.price}</p>
+                    <p data-price="" className="font-display text-4xl font-bold text-cream mt-3">{o.price}</p>
                     <p className="font-heading text-[10px] tracking-[0.15em] uppercase text-cream/30 mb-5">{o.cadence}</p>
                     <p className="text-cream/50 text-sm leading-relaxed font-body mb-6">{o.pitch}</p>
                     <ul className="space-y-2 text-sm font-body text-cream/60 mb-8 flex-1">
@@ -471,59 +499,57 @@ export default function Creators() {
                       ))}
                     </ul>
                     <CheckoutButton id={o.id} featured={o.featured}>{o.cta}</CheckoutButton>
-                  </motion.div>
+                  </div>
                 )
               })}
             </div>
 
             {/* Add-ons */}
-            <Section className="mt-14">
-              <div className="flex items-center gap-3 mb-6">
+            <div className="mt-14">
+              <div data-fade="" className="flex items-center gap-3 mb-6">
                 <HiFilm className="text-gold text-xl" />
                 <h3 className="font-display text-2xl font-bold text-cream">Add Video to Any Session</h3>
               </div>
-              <div className="grid sm:grid-cols-3 gap-5">
+              <div data-deck="" className="grid sm:grid-cols-3 gap-5">
                 {addOns.map((a) => (
-                  <div key={a.id} className="border border-cream/10 p-6 flex flex-col">
+                  <div key={a.id} data-card="" className={`border border-cream/10 p-6 flex flex-col ${CARD_HOVER}`}>
                     <div className="flex items-baseline justify-between mb-2">
                       <p className="font-display text-xl font-bold text-cream">{a.name}</p>
-                      <p className="font-display text-xl font-bold text-gold">{a.price}</p>
+                      <p data-price="" className="font-display text-xl font-bold text-gold">{a.price}</p>
                     </div>
                     <p className="text-cream/45 text-sm font-body mb-5 flex-1">{a.desc}</p>
                     <CheckoutButton id={a.id}>Add {a.name}</CheckoutButton>
                   </div>
                 ))}
               </div>
-            </Section>
+            </div>
           </div>
         </section>
 
         {/* Creator Starter Session */}
         <section id="starter" className="py-24 px-6 lg:px-12 max-w-6xl mx-auto scroll-mt-24">
-          <Section className="mb-14 max-w-3xl">
+          <Section head className="mb-14 max-w-3xl">
             <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-4">New to UGC or Modeling?</p>
             <h2 className="font-display text-4xl lg:text-5xl font-bold text-cream mb-6">Creator Starter Session</h2>
             <p className="text-cream/50 font-body leading-relaxed">
               Book the studio, bring your looks and a product, and leave with a portfolio you can pitch brands with: model digitals, headshots, product shots and short videos. Studio time is included.
             </p>
           </Section>
-          <div className="grid lg:grid-cols-3 gap-6">
-            {starterTiers.map((t, i) => (
-              <motion.div
+          <div data-deck="" className="grid lg:grid-cols-3 gap-6">
+            {starterTiers.map((t) => (
+              <div
                 key={t.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.6 }}
-                className={`flex flex-col p-8 border ${t.featured ? 'border-gold/40 bg-gold/5' : 'border-cream/10'}`}
+                data-card=""
+                className={`relative overflow-hidden flex flex-col p-8 border ${CARD_HOVER} ${t.featured ? 'border-gold/40 bg-gold/5' : 'border-cream/10'}`}
               >
+                {t.featured && <Sheen />}
                 {t.featured && (
                   <span className="self-start font-heading text-[9px] tracking-[0.15em] uppercase text-ink bg-gold px-2 py-0.5 mb-4">
                     Recommended
                   </span>
                 )}
                 <h3 className="font-display text-2xl font-bold text-cream mb-1">{t.name}</h3>
-                <p className="font-display text-4xl font-bold text-cream mt-3 mb-5">{t.price}</p>
+                <p data-price="" className="font-display text-4xl font-bold text-cream mt-3 mb-5">{t.price}</p>
                 <p className="text-cream/50 text-sm leading-relaxed font-body mb-6">{t.pitch}</p>
                 <ul className="space-y-2 text-sm font-body text-cream/60 mb-8 flex-1">
                   {t.includes.map((item) => (
@@ -534,7 +560,7 @@ export default function Creators() {
                   ))}
                 </ul>
                 <CheckoutButton id={t.id} featured={t.featured}>{t.cta}</CheckoutButton>
-              </motion.div>
+              </div>
             ))}
           </div>
 
@@ -552,11 +578,14 @@ export default function Creators() {
             </Section>
             <Section>
               <h3 className="font-display text-2xl font-bold text-cream mb-6">Add-ons</h3>
-              <div className="border-t border-cream/10">
+              <div data-rows="" className="border-t border-cream/10">
                 {starterAddOns.map((a) => (
-                  <div key={a.name} className="flex items-baseline justify-between py-3 border-b border-cream/10">
-                    <p className="text-cream/70 text-sm font-body">{a.name}</p>
-                    <p className="font-display text-lg font-bold text-gold">{a.price}</p>
+                  <div key={a.name} className="relative">
+                    <div data-row="" className="flex items-baseline justify-between py-3">
+                      <p className="text-cream/70 text-sm font-body">{a.name}</p>
+                      <p className="font-display text-lg font-bold text-gold">{a.price}</p>
+                    </div>
+                    <span aria-hidden="true" data-row-line="" className="absolute inset-x-0 bottom-0 h-px bg-cream/10" />
                   </div>
                 ))}
               </div>
@@ -569,7 +598,7 @@ export default function Creators() {
 
         {/* Proof */}
         <section className="py-24 px-6 lg:px-12 max-w-6xl mx-auto">
-          <Section>
+          <Section head>
             <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-4">Recent Work</p>
             <h2 className="font-display text-4xl lg:text-5xl font-bold text-cream mb-6">See It Before You Book</h2>
             <p className="text-cream/50 font-body max-w-2xl mb-8">
@@ -578,21 +607,21 @@ export default function Creators() {
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 to="/blog/court-couture-jersey-editorial"
-                className="inline-flex items-center gap-2 px-7 py-3 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.2em] uppercase hover:border-gold/50 hover:text-cream transition-all"
+                className="group inline-flex items-center gap-2 px-7 py-3 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.2em] uppercase hover:border-gold/50 hover:text-cream transition-all"
               >
-                Court Couture <HiArrowRight />
+                Court Couture <HiArrowRight className={ARROW} />
               </Link>
               <Link
                 to="/blog/petal-and-shadow-rose-studio-shoot"
-                className="inline-flex items-center gap-2 px-7 py-3 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.2em] uppercase hover:border-gold/50 hover:text-cream transition-all"
+                className="group inline-flex items-center gap-2 px-7 py-3 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.2em] uppercase hover:border-gold/50 hover:text-cream transition-all"
               >
-                Petal &amp; Shadow <HiArrowRight />
+                Petal &amp; Shadow <HiArrowRight className={ARROW} />
               </Link>
               <Link
                 to="/#gallery"
-                className="inline-flex items-center gap-2 px-7 py-3 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.2em] uppercase hover:border-gold/50 hover:text-cream transition-all"
+                className="group inline-flex items-center gap-2 px-7 py-3 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.2em] uppercase hover:border-gold/50 hover:text-cream transition-all"
               >
-                Full Portfolio <HiArrowRight />
+                Full Portfolio <HiArrowRight className={ARROW} />
               </Link>
             </div>
           </Section>
@@ -601,7 +630,7 @@ export default function Creators() {
         {/* Collabs */}
         <section id="collabs" className="py-24 bg-warm-black scroll-mt-24">
           <div className="max-w-6xl mx-auto px-6 lg:px-12">
-            <Section className="max-w-3xl">
+            <Section head className="max-w-3xl">
               <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-4">Collabs</p>
               <h2 className="font-display text-4xl lg:text-5xl font-bold text-cream mb-6">Let&apos;s Make Something Together</h2>
               <p className="text-cream/50 font-body leading-relaxed mb-8">
@@ -622,7 +651,7 @@ export default function Creators() {
 
         {/* Request form */}
         <section id="request" className="py-24 px-6 lg:px-12 max-w-3xl mx-auto scroll-mt-24">
-          <Section className="mb-10">
+          <Section head className="mb-10">
             <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-4">Get Started</p>
             <h2 className="font-display text-4xl lg:text-5xl font-bold text-cream mb-4">Request Your Spot</h2>
             <p className="text-cream/40 font-body">Booking a package or pitching a collab: start here. Replies within 24 hours.</p>
@@ -633,13 +662,13 @@ export default function Creators() {
         {/* FAQ */}
         <section className="py-24 bg-warm-black">
           <div className="max-w-3xl mx-auto px-6 lg:px-12">
-            <Section className="mb-12">
+            <Section head className="mb-12">
               <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-4">Questions</p>
               <h2 className="font-display text-4xl lg:text-5xl font-bold text-cream">FAQ</h2>
             </Section>
             <div className="border-t border-cream/10">
-              {faqs.map((item) => (
-                <FAQItem key={item.q} item={item} />
+              {faqs.map((item, i) => (
+                <FAQItem key={item.q} item={item} index={i} />
               ))}
             </div>
           </div>
