@@ -164,3 +164,10 @@ a, button { cursor: none; }
 
 /* Tabular numbers for counters */
 .tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* GSAP SplitText line masks (creators page): give descenders and italic
+   overhang room so the clip doesn't shave the bottom of g, y, p. */
+.split-line-mask {
+  padding: 0 0.08em 0.14em;
+  margin: 0 -0.08em -0.14em;
+}

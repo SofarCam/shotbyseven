@@ -448,14 +448,14 @@ export default function Creators() {
             <a
               href="#collabs"
               data-hero-cta=""
-              className="inline-flex items-center gap-2 px-8 py-4 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.25em] uppercase hover:border-gold/50 hover:text-cream transition-all"
+              className="inline-flex items-center gap-2 px-8 py-4 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.25em] uppercase hover:border-gold/50 hover:text-cream transition-colors"
             >
               Apply to Collab
             </a>
             <a
               href="#starter"
               data-hero-cta=""
-              className="inline-flex items-center gap-2 px-8 py-4 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.25em] uppercase hover:border-gold/50 hover:text-cream transition-all"
+              className="inline-flex items-center gap-2 px-8 py-4 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.25em] uppercase hover:border-gold/50 hover:text-cream transition-colors"
             >
               New Creator? Start Here
             </a>
@@ -607,19 +607,19 @@ export default function Creators() {
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 to="/blog/court-couture-jersey-editorial"
-                className="group inline-flex items-center gap-2 px-7 py-3 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.2em] uppercase hover:border-gold/50 hover:text-cream transition-all"
+                className="group inline-flex items-center gap-2 px-7 py-3 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.2em] uppercase hover:border-gold/50 hover:text-cream transition-colors"
               >
                 Court Couture <HiArrowRight className={ARROW} />
               </Link>
               <Link
                 to="/blog/petal-and-shadow-rose-studio-shoot"
-                className="group inline-flex items-center gap-2 px-7 py-3 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.2em] uppercase hover:border-gold/50 hover:text-cream transition-all"
+                className="group inline-flex items-center gap-2 px-7 py-3 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.2em] uppercase hover:border-gold/50 hover:text-cream transition-colors"
               >
                 Petal &amp; Shadow <HiArrowRight className={ARROW} />
               </Link>
               <Link
                 to="/#gallery"
-                className="group inline-flex items-center gap-2 px-7 py-3 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.2em] uppercase hover:border-gold/50 hover:text-cream transition-all"
+                className="group inline-flex items-center gap-2 px-7 py-3 border border-cream/20 text-cream/70 font-heading text-xs tracking-[0.2em] uppercase hover:border-gold/50 hover:text-cream transition-colors"
               >
                 Full Portfolio <HiArrowRight className={ARROW} />
               </Link>
