@@ -63,8 +63,8 @@ const offers = [
     cadence: 'per month · 3-month minimum',
     pitch: 'Fresh content every month without thinking about it. For creators who post constantly.',
     includes: [
-      'One shoot per month (up to 2 hrs), studio time included',
-      'Up to 3 looks per shoot',
+      'Two 1-hour shoots per month, studio time included',
+      'Up to 2 looks per shoot',
       '50 edited photos per month',
       '5 edited vertical reels per month',
       '5 raw vertical clips for your own edits',
@@ -169,7 +169,7 @@ const faqs = [
   },
   {
     q: 'How does the membership work?',
-    a: 'You\'re billed monthly with a 3-month minimum. Each month we book one shoot, and your photos, reels, and captions arrive together. After three months it continues month to month until you cancel.',
+    a: 'You\'re billed monthly with a 3-month minimum. Each month we book two 1-hour shoots, and your photos, reels, and captions arrive together. After three months it continues month to month until you cancel.',
   },
   {
     q: 'Can I add video to a single session?',
