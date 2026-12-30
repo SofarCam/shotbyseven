@@ -622,7 +622,7 @@ export default function Creators() {
         {/* Monthly concept shoot */}
         <section id="concept" className="py-24 bg-warm-black scroll-mt-24">
           <div className="max-w-6xl mx-auto px-6 lg:px-12">
-            <Section head className="mb-14 max-w-3xl">
+            <Section head className="mb-14 max-w-4xl">
               <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-4">Monthly Concept Shoot</p>
               <h2 className="font-display text-4xl lg:text-5xl font-bold text-cream mb-6">One Theme. One Month. A Few Spots.</h2>
               <p className="text-cream/50 font-body leading-relaxed">
