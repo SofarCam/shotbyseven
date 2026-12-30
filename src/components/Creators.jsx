@@ -54,6 +54,7 @@ const offers = [
       'Behind-the-scenes clip',
       '30 days of captions in your voice and a posting calendar',
       'Sneak peeks in 72 hours, full gallery in 7 days',
+      "Guaranteed spot in that month's concept shoot",
     ],
     cta: 'Book The 777',
     featured: true,
@@ -73,6 +74,7 @@ const offers = [
       '5 raw vertical clips for your own edits',
       'Monthly shot plan and posting calendar',
       'Monthly caption pack in your voice',
+      'First access to the monthly concept shoot',
       'Priority booking',
     ],
     cta: 'Start a Membership',
@@ -140,6 +142,21 @@ const starterTiers = [
   },
 ]
 
+// Monthly concept shoot: one themed set a month. Fill these in each month;
+// until then the page shows the fallback text.
+const CONCEPT = {
+  theme: 'Announced on Instagram each month',
+  date: 'Set each month',
+  spots: 'Limited',
+  price: 'Ask for this month\'s rate',
+}
+
+const conceptPoints = [
+  { title: 'One theme a month', text: 'Every month gets its own concept: the set, styling direction and lighting are planned before you arrive.' },
+  { title: 'Show up and shoot', text: 'You bring yourself and your look. The concept is built, so your time goes into getting the shots.' },
+  { title: 'Limited spots', text: 'Only a few creators shoot each concept, so every set stays fresh in your feed.' },
+]
+
 const starterAddOns = [
   { name: 'Extra edited photo', price: '$20 each' },
   { name: 'Extra short video', price: '$75 each' },
@@ -164,7 +181,7 @@ const faqs = [
   },
   {
     q: 'Where do sessions happen?',
-    a: 'Studio A at NoDa Art House (3109 Cullman Ave, Charlotte) or on location around Charlotte. Studio time on regular sessions is billed separately at $60/hr.',
+    a: 'Studio A at NoDa Art House (3109 Cullman Ave, Charlotte) or on location around Charlotte. Studio time on regular sessions is billed separately at $70/hr.',
   },
   {
     q: 'What does "captions in your voice" mean?',
@@ -266,7 +283,7 @@ function FAQItem({ item, index }) {
   )
 }
 
-const REQUEST_TYPES = ['Starter Session: Starter', 'Starter Session: Portfolio', 'Starter Session: Brand-Ready', 'Creator Mini', 'The 777', 'Creator Membership', 'Collab application']
+const REQUEST_TYPES = ['Starter Session: Starter', 'Starter Session: Portfolio', 'Starter Session: Brand-Ready', 'Creator Mini', 'The 777', 'Creator Membership', 'Monthly Concept Shoot', 'Collab application']
 const AUDIENCE_SIZES = ['Under 1K', '1K–5K', '5K–20K', '20K–100K', '100K+']
 
 function RequestForm() {
@@ -599,6 +616,56 @@ export default function Creators() {
                 Every package includes a 15-minute planning call and an online gallery. A $100 deposit holds your date and comes off your total. Under 18? A parent or guardian stays for the whole session.
               </p>
             </Section>
+          </div>
+        </section>
+
+        {/* Monthly concept shoot */}
+        <section id="concept" className="py-24 bg-warm-black scroll-mt-24">
+          <div className="max-w-6xl mx-auto px-6 lg:px-12">
+            <Section head className="mb-14 max-w-3xl">
+              <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-4">Monthly Concept Shoot</p>
+              <h2 className="font-display text-4xl lg:text-5xl font-bold text-cream mb-6">One Theme. One Month. A Few Spots.</h2>
+              <p className="text-cream/50 font-body leading-relaxed">
+                Each month I build one themed concept shoot. Grab a spot and leave with an editorial set nobody else in your feed has. The 777 includes a guaranteed spot, and members get first access.
+              </p>
+            </Section>
+            <div className="grid lg:grid-cols-2 gap-10">
+              <div className="space-y-6">
+                {conceptPoints.map((c) => (
+                  <div data-fade="" key={c.title}>
+                    <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-gold mb-1">{c.title}</p>
+                    <p className="text-cream/50 text-sm font-body leading-relaxed">{c.text}</p>
+                  </div>
+                ))}
+              </div>
+              <div data-fade="" className={`relative overflow-hidden border border-gold/40 bg-gold/5 p-8 ${CARD_HOVER}`}>
+                <Sheen />
+                <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-gold mb-5">This Month</p>
+                <div data-rows="" className="border-t border-cream/10 mb-8">
+                  {[
+                    ['Theme', CONCEPT.theme],
+                    ['Date', CONCEPT.date],
+                    ['Spots', CONCEPT.spots],
+                    ['Price per spot', CONCEPT.price],
+                  ].map(([label, value]) => (
+                    <div key={label} className="relative">
+                      <div data-row="" className="flex items-baseline justify-between gap-4 py-3">
+                        <p className="text-cream/60 text-sm font-body">{label}</p>
+                        <p className="text-cream text-sm font-body text-right">{value}</p>
+                      </div>
+                      <span aria-hidden="true" data-row-line="" className="absolute inset-x-0 bottom-0 h-px bg-cream/10" />
+                    </div>
+                  ))}
+                </div>
+                <a
+                  href="#request"
+                  data-magnetic=""
+                  className="group inline-flex items-center justify-center gap-2 w-full px-6 py-3.5 bg-gold text-ink font-heading text-xs tracking-[0.2em] uppercase hover:bg-gold/90 transition-colors"
+                >
+                  Ask About This Month&apos;s Shoot <HiArrowRight className={ARROW} />
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
