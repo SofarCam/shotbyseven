@@ -431,6 +431,37 @@ function RequestForm() {
   )
 }
 
+// Service + OfferCatalog schema built from the same offer data the page shows,
+// so search engines and AI answers quote the current prices.
+function toAmount(price) {
+  const m = /\$([\d,]+)/.exec(price || '')
+  return m ? m[1].replace(/,/g, '') : null
+}
+
+const CREATORS_JSONLD = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Content Creator Photography & Video',
+  serviceType: 'Content creator photography and short-form video',
+  url: 'https://shotbyseven.com/creators',
+  areaServed: { '@type': 'City', name: 'Charlotte, NC' },
+  provider: { '@id': 'https://shotbyseven.com' },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Creator packages',
+    itemListElement: [...offers, ...starterTiers]
+      .filter((o) => toAmount(o.price))
+      .map((o) => ({
+        '@type': 'Offer',
+        name: o.name,
+        description: o.pitch,
+        price: toAmount(o.price),
+        priceCurrency: 'USD',
+        url: 'https://shotbyseven.com/creators',
+      })),
+  },
+}
+
 export default function Creators() {
   useSEO({
     title: 'Content Creator Photography & Video in Charlotte | Shot by Seven',
@@ -438,6 +469,7 @@ export default function Creators() {
       'Photo and short-form video for content creators in Charlotte, NC. Creator Minis from $149, Creator Starter Sessions for new UGC creators and models from $295, The 777 editorial experience, and a monthly Creator Membership with captions written in your voice.',
     path: '/creators',
     breadcrumbs: BREADCRUMBS,
+    jsonLd: CREATORS_JSONLD,
   })
 
   const pageRef = useRef(null)
