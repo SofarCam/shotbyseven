@@ -10,7 +10,7 @@ const STUDIO_RATE = 60
 const MIN_HOURS = 2
 
 const sessionTypes = [
-  { id: '777',        label: 'The 777 Package',       minPrice: 777, icon: '✦', fixed: true, minHours: 1.5 },
+  { id: '777',        label: 'The 777 Package',       minPrice: 1777, icon: '✦', fixed: true, minHours: 4 },
   { id: 'mini',       label: 'Mini Session',          minPrice: 75,  icon: '⚡', minHours: 1 },
   { id: 'headshots',  label: 'Professional Headshots', minPrice: 150, icon: '🎯', minHours: 1 },
   { id: 'branding',   label: 'Personal Branding',     minPrice: 350, icon: '✨', minHours: 2 },
@@ -130,7 +130,7 @@ export default function PricingCalculator({ onBookNow }) {
             <div className="border border-gold/20 bg-gold/5 p-5">
               <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-gold mb-3">What&apos;s included</p>
               <ul className="space-y-1.5">
-                {['Pre-shoot alignment consultation (15 min)', '90-min session — studio or outdoor', '77 images for review', '7 fully retouched selects', 'One month of AI-generated social content', '7-day delivery guarantee'].map(item => (
+                {['30-min creative call and custom moodboard', '4-hour editorial shoot, studio plus one location', 'Up to 5 looks', '77 edited images and 7 retouched selects', '7 edited vertical reels', '30 days of captions and a posting calendar', 'Full gallery in 7 days'].map(item => (
                   <li key={item} className="text-cream/50 text-xs flex gap-2"><span className="text-gold">—</span>{item}</li>
                 ))}
               </ul>
@@ -213,7 +213,7 @@ export default function PricingCalculator({ onBookNow }) {
                         {selected.label}
                         <span className="text-cream/50"> · {effectiveDuration}hr × $50</span>
                       </span>
-                      <span className="text-cream/70 text-sm font-body">${sessionSubtotal}</span>
+                      <span className="text-cream/70 text-sm font-body">${sessionSubtotal.toLocaleString('en-US')}</span>
                     </div>
 
                     {minApplied && (
@@ -250,7 +250,7 @@ export default function PricingCalculator({ onBookNow }) {
                       transition={{ duration: 0.3 }}
                       className="font-display text-4xl font-bold text-cream"
                     >
-                      ${price}
+                      ${price?.toLocaleString('en-US')}
                     </motion.span>
                   </div>
 
@@ -269,7 +269,7 @@ export default function PricingCalculator({ onBookNow }) {
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60">Due on shoot day</span>
-                      <span className="text-cream/60">${remaining}</span>
+                      <span className="text-cream/60">${remaining.toLocaleString('en-US')}</span>
                     </div>
                   </div>
 

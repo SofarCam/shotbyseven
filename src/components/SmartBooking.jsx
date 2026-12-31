@@ -26,7 +26,7 @@ const logToCRM = async (data) => {
 // $50/hr, 2-hour minimum. Graduation & Maternity carry a $250 package minimum.
 // Studio (NoDa Art House) adds $60/hr. minPrice = the floor for a booking.
 const sessionTypes = [
-  { id: '777', label: 'The 777 Package', minPrice: 777, minDuration: 1.5, badge: '777', fixed: true },
+  { id: '777', label: 'The 777 Package', minPrice: 1777, minDuration: 4, badge: '777', fixed: true },
   { id: 'mini', label: 'Mini Session (1 hr)', minPrice: 75, minDuration: 1, badge: 'New' },
   { id: 'headshots', label: 'Professional Headshots', minPrice: 150, minDuration: 1, badge: 'New' },
   { id: 'personal-branding', label: 'Personal Branding', minPrice: 350, minDuration: 2, badge: 'New' },
@@ -304,7 +304,7 @@ export default function SmartBooking() {
                         </span>
                       )}
                       <p className={'font-display ' + (formData.sessionType === type.id ? 'text-cream' : 'text-cream/70')}>{type.label}</p>
-                      <p className="text-gold text-sm">{type.fixed ? `$${type.minPrice}` : `From $${type.minPrice}`}</p>
+                      <p className="text-gold text-sm">{type.fixed ? `$${type.minPrice.toLocaleString('en-US')}` : `From $${type.minPrice.toLocaleString('en-US')}`}</p>
                     </button>
                   ))}
                 </div>
@@ -315,7 +315,7 @@ export default function SmartBooking() {
                   {sessionTypes.find(t => t.id === formData.sessionType)?.fixed ? (
                     <div className="border border-gold/20 bg-gold/5 p-4">
                       <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-gold mb-1">The 777 Package — Fixed Rate</p>
-                      <p className="text-cream/50 text-sm">90-min session · alignment consultation · 7 retouched selects · 1 month of content · 7-day delivery</p>
+                      <p className="text-cream/50 text-sm">4-hour editorial shoot · creative call + moodboard · up to 5 looks · 77 edited images · 7 retouched selects · 7 reels · 30 days of captions · full gallery in 7 days</p>
                     </div>
                   ) : (
                   <div>
@@ -333,7 +333,7 @@ export default function SmartBooking() {
                     />
                     <div className="flex justify-between text-cream/60 text-xs mt-2">
                       <span>{sessionTypes.find(t => t.id === formData.sessionType) ? sessionTypes.find(t => t.id === formData.sessionType).minDuration : 1}hr min</span>
-                      <span className="font-heading font-bold text-sm text-cream/60">Est. ${finalPrice}</span>
+                      <span className="font-heading font-bold text-sm text-cream/60">Est. ${finalPrice?.toLocaleString('en-US')}</span>
                       <span>8hr max</span>
                     </div>
                   </div>
@@ -508,10 +508,10 @@ export default function SmartBooking() {
                     {hasLoyaltyDiscount ? (
                       <>
                         <p className="text-cream/60 text-xs line-through">${basePrice}</p>
-                        <p className="text-gold font-bold">${finalPrice}</p>
+                        <p className="text-gold font-bold">${finalPrice?.toLocaleString('en-US')}</p>
                       </>
                     ) : (
-                      <p className="text-gold font-bold">Est. ${finalPrice}</p>
+                      <p className="text-gold font-bold">Est. ${finalPrice?.toLocaleString('en-US')}</p>
                     )}
                   </div>
                 </div>

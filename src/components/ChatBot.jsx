@@ -21,7 +21,7 @@ const INFO = {
   portalUrl: '/portal',
   stripeUrl: 'https://buy.stripe.com/00w00ja802Rl5g74ar8og00',
   services: {
-    package777:  { name: 'The 777 Package',         basePrice: 777, fixed: true, description: 'The all-in signature experience: alignment consultation, 90-min session, 77 images, 7 retouched selects, 1 month of AI-generated content, 7-day delivery' },
+    package777:  { name: 'The 777 Package',         basePrice: 1777, fixed: true, description: 'Only 7 booked a month. Full details at shotbyseven.com/creators.' },
     mini:        { name: 'Mini Session',             basePrice: 75,  extraPerHr: 50, minHrs: 1, description: '1-hour focused session — great for updated headshots or seasonal portraits' },
     headshots:   { name: 'Professional Headshots',  basePrice: 150, extraPerHr: 50, minHrs: 1, description: 'LinkedIn, corporate, and press-ready headshots delivered within 24 hours' },
     branding:    { name: 'Personal Branding',        basePrice: 350, extraPerHr: 50, minHrs: 2, description: 'Quarterly content sessions for coaches, creators, and entrepreneurs — paired with AI-generated captions' },
@@ -91,7 +91,7 @@ function detectIntent(msg) {
 
 function getServiceSummary() {
   return Object.values(INFO.services)
-    .map(s => `• **${s.name}** — ${s.fixed ? `$${s.basePrice} flat` : `from $${s.basePrice}`}`)
+    .map(s => `• **${s.name}** — ${s.fixed ? `$${s.basePrice.toLocaleString('en-US')}` : `from $${s.basePrice}`}`)
     .join('\n')
 }
 
@@ -177,7 +177,7 @@ function getBotResponse(input) {
     case '777package': {
       const s = INFO.services.package777
       return {
-        text: `**The 777 Package — $${s.basePrice} flat** ✦\n\nThe signature all-in experience:\n• 15-min alignment consultation\n• 90-min session (studio or outdoor)\n• 77 images delivered for review\n• 7 fully retouched selects\n• 1 month of AI-generated social content\n• 7-day delivery guarantee\n\n${s.description}\n\nReady to book your 777?`,
+        text: `**The 777 — $${s.basePrice.toLocaleString('en-US')}** ✦\n\nThe signature all-in experience:\n• 30-min creative call and custom moodboard\n• Half-day editorial shoot (4 hrs), studio plus one location\n• Up to 5 looks\n• 77 edited images and 7 high-end retouched selects\n• 7 edited vertical reels and a behind-the-scenes clip\n• 30 days of captions in your voice and a posting calendar\n• Sneak peeks in 72 hours, full gallery in 7 days\n• Guaranteed spot in that month's concept shoot\n\n${s.description}\n\nReady to book your 777?`,
         quickReplies: BOOKING_REPLIES,
       }
     }

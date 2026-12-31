@@ -87,19 +87,23 @@ export default function SevenFrequency() {
             <h3 className="font-display text-4xl md:text-5xl font-bold text-cream mb-2">
               The 777
             </h3>
-            <p className="font-display text-2xl text-gold mb-8">$777</p>
+            <p className="font-display text-2xl text-gold mb-8">$1,777</p>
             <p className="text-cream/70 leading-relaxed max-w-md mb-8">
               The full-frequency experience. Designed for coaches, creators, entrepreneurs, and
               anyone who knows their energy is their brand — and needs photos that prove it.
             </p>
             <ul className="space-y-3">
               {[
-                'Pre-shoot alignment consultation (15 min)',
-                '90-minute session — studio or outdoor',
-                '77 images delivered for review',
-                '7 fully retouched signature selects',
-                'One month of AI-generated, voice-matched social content',
-                '7-day delivery guarantee',
+                '30-min creative call and custom moodboard',
+                'Half-day editorial shoot (4 hrs), studio plus one location',
+                'Up to 5 looks',
+                '77 edited images',
+                '7 high-end retouched selects',
+                '7 edited vertical reels',
+                'Behind-the-scenes clip',
+                '30 days of captions in your voice and a posting calendar',
+                'Sneak peeks in 72 hours, full gallery in 7 days',
+                "Guaranteed spot in that month's concept shoot",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm text-cream/50">
                   <span className="text-gold mt-0.5 flex-shrink-0">—</span>
@@ -123,7 +127,7 @@ export default function SevenFrequency() {
               Book The 777 →
             </button>
             <p className="text-cream/50 text-[10px] text-center font-heading tracking-wide">
-              Limited availability · Charlotte & beyond
+              Only 7 booked a month · Charlotte & beyond
             </p>
           </div>
         </motion.div>

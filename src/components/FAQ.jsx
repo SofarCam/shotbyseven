@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: 'How much do you charge?',
-    a: 'Mini sessions start at $75 (1hr). Professional headshots start at $150 (1hr). Most portrait and lifestyle sessions are $50/hr with a 2-hour minimum ($100+). Graduation and maternity/family start at $250. The 777 Package is $777 flat — the all-in signature experience. Studio rental at NoDa Art House is $60/hr (not included), and travel within 100 miles is a $50 flat fee. Use the Pricing Calculator on this page for an instant quote.',
+    a: 'Mini sessions start at $75 (1hr). Professional headshots start at $150 (1hr). Most portrait and lifestyle sessions are $50/hr with a 2-hour minimum ($100+). Graduation and maternity/family start at $250. The 777 is $1,777 — the all-in signature experience, limited to 7 a month. Studio rental at NoDa Art House is $60/hr (not included), and travel within 100 miles is a $50 flat fee. Use the Pricing Calculator on this page for an instant quote.',
   },
   {
     q: 'How long until I get my photos?',
@@ -45,7 +45,7 @@ const faqs = [
   },
   {
     q: 'What is The 777 Package?',
-    a: 'The 777 is the signature full-frequency experience — $777 flat. It includes a 15-min pre-shoot alignment consultation, a 90-minute session (studio or outdoor), 77 images delivered for review, 7 fully retouched selects, a full month of AI-generated voice-matched social content, and 7-day delivery. It\'s designed for coaches, creators, and entrepreneurs who want photos that match their energy. Book it through the Smart Booking form and select "The 777 Package."',
+    a: 'The 777 is the signature experience — $1,777, and only 7 are booked a month. It includes a 30-minute creative call and custom moodboard, a half-day editorial shoot (4 hours, studio plus one location), up to 5 looks, 77 edited images, 7 high-end retouched selects, 7 edited vertical reels, a behind-the-scenes clip, 30 days of captions in your voice with a posting calendar, sneak peeks in 72 hours and the full gallery in 7 days, plus a guaranteed spot in that month\'s concept shoot. It\'s designed for coaches, creators, and entrepreneurs who want photos that match their energy. Book it through the Smart Booking form and select "The 777 Package."',
   },
   {
     q: 'Do you offer mini sessions?',
