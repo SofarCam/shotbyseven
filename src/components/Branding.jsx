@@ -132,7 +132,7 @@ export default function Branding() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-5"
+            className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold mb-5"
           >
             Charlotte, NC · Personal Branding Photography
           </motion.p>
@@ -187,7 +187,7 @@ export default function Branding() {
             ].map(({ n, label }) => (
               <div key={label}>
                 <p className="font-display text-3xl font-bold text-gold">{n}</p>
-                <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/30 mt-1">{label}</p>
+                <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/30 mt-1">{label}</p>
               </div>
             ))}
           </motion.div>
@@ -197,7 +197,7 @@ export default function Branding() {
         <section className="py-20 bg-warm-black">
           <div className="max-w-6xl mx-auto px-6 lg:px-12">
             <Section className="mb-12">
-              <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-4">Made For</p>
+              <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold mb-4">Made For</p>
               <h2 className="font-display text-4xl lg:text-5xl font-bold text-cream">Who Books This Session</h2>
             </Section>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -210,7 +210,7 @@ export default function Branding() {
                   transition={{ delay: i * 0.07, duration: 0.5 }}
                   className="border border-cream/10 px-4 py-3 text-center"
                 >
-                  <span className="font-heading text-[10px] tracking-[0.15em] uppercase text-cream/60">{who}</span>
+                  <span className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/60">{who}</span>
                 </motion.div>
               ))}
             </div>
@@ -225,7 +225,7 @@ export default function Branding() {
         {/* What You Get */}
         <section className="py-24 px-6 lg:px-12 max-w-6xl mx-auto">
           <Section className="mb-14">
-            <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-4">Deliverables</p>
+            <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold mb-4">Deliverables</p>
             <h2 className="font-display text-4xl lg:text-5xl font-bold text-cream">What You Walk Away With</h2>
           </Section>
           <div className="grid sm:grid-cols-2 gap-6">
@@ -253,7 +253,7 @@ export default function Branding() {
         <section className="py-24 bg-warm-black">
           <div className="max-w-6xl mx-auto px-6 lg:px-12">
             <Section className="mb-14">
-              <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-4">How It Works</p>
+              <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold mb-4">How It Works</p>
               <h2 className="font-display text-4xl lg:text-5xl font-bold text-cream">The Process</h2>
             </Section>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -280,7 +280,7 @@ export default function Branding() {
           <Section>
             <div className="border border-gold/20 bg-gold/5 p-10 lg:p-14">
               <div className="max-w-2xl">
-                <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-4">Included with Every Session</p>
+                <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold mb-4">Included with Every Session</p>
                 <h2 className="font-display text-3xl lg:text-4xl font-bold text-cream mb-5">
                   Pair It with the Content Engine
                 </h2>
@@ -304,7 +304,7 @@ export default function Branding() {
         <section className="py-24 bg-warm-black">
           <div className="max-w-6xl mx-auto px-6 lg:px-12">
             <Section className="mb-10">
-              <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-4">Investment</p>
+              <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold mb-4">Investment</p>
               <h2 className="font-display text-4xl lg:text-5xl font-bold text-cream">Pricing</h2>
             </Section>
             <div className="grid sm:grid-cols-3 gap-5">
@@ -322,11 +322,11 @@ export default function Branding() {
                   className={`p-8 border ${tier.featured ? 'border-gold/40 bg-gold/5' : 'border-cream/10'}`}
                 >
                   {tier.featured && (
-                    <span className="font-heading text-[9px] tracking-[0.15em] uppercase text-ink bg-gold px-2 py-0.5 mb-4 inline-block">
+                    <span className="font-heading text-[12px] tracking-[0.06em] uppercase text-ink bg-gold px-2 py-0.5 mb-4 inline-block">
                       Most Popular
                     </span>
                   )}
-                  <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/40 mb-3">{tier.label}</p>
+                  <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/40 mb-3">{tier.label}</p>
                   <p className="font-display text-4xl font-bold text-cream mb-5">{tier.price}</p>
                   <ul className="space-y-2 text-sm font-body text-cream/50">
                     <li>{tier.hours}</li>
@@ -350,7 +350,7 @@ export default function Branding() {
         {/* FAQ */}
         <section className="py-24 px-6 lg:px-12 max-w-3xl mx-auto">
           <Section className="mb-12">
-            <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-4">Questions</p>
+            <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold mb-4">Questions</p>
             <h2 className="font-display text-4xl lg:text-5xl font-bold text-cream">FAQ</h2>
           </Section>
           <div className="border-t border-cream/10">
@@ -364,7 +364,7 @@ export default function Branding() {
         <section className="py-24 bg-warm-black">
           <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
             <Section>
-              <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-5">Ready?</p>
+              <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold mb-5">Ready?</p>
               <h2 className="font-display text-4xl lg:text-5xl font-bold text-cream mb-6">
                 Let&apos;s Build Your Visual Brand
               </h2>

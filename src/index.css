@@ -29,10 +29,24 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  cursor: none;
 }
 
-a, button { cursor: none; }
+/* The native cursor only hides while CustomCursor is mounted. Pages without it
+   (gift cards, client portal, contracts, legal) keep the normal pointer. */
+html.has-custom-cursor body,
+html.has-custom-cursor a,
+html.has-custom-cursor button { cursor: none; }
+
+:root { --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1); }
+
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 3px; }
+
+/* Press feedback for solid and outlined buttons */
+.press { transition: transform 160ms var(--ease-out-strong), background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
+.press:active { transform: scale(0.97); }
+
+[id] { scroll-margin-top: 5rem; }
 
 ::selection {
   background-color: var(--color-gold);
@@ -91,13 +105,16 @@ a, button { cursor: none; }
    reduced motion like SmoothScroll/CustomCursor already do, both for
    accessibility and to cut needless continuous compositing. */
 @media (prefers-reduced-motion: reduce) {
-  .film-grain, .light-leak, .light-leak-2 { animation: none; }
+  .film-grain, .light-leak, .light-leak-2, .marquee-track { animation: none; }
 }
 
 .masonry-grid { column-count: 3; column-gap: 1.25rem; }
 .masonry-grid > * { break-inside: avoid; margin-bottom: 1.25rem; }
 @media (max-width: 1024px) { .masonry-grid { column-count: 2; } }
-@media (max-width: 640px) { .masonry-grid { column-count: 1; } }
+@media (max-width: 640px) {
+  .masonry-grid { column-gap: 0.5rem; }
+  .masonry-grid > * { margin-bottom: 0.5rem; }
+}
 
 .golden-gradient {
   background: linear-gradient(135deg, rgba(212,160,74,0.08) 0%, transparent 50%, rgba(200,149,106,0.04) 100%);

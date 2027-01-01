@@ -34,7 +34,7 @@ export default function StudioPage() {
         {/* Header */}
         <div className="text-center py-16 px-6 border-b border-cream/5 mb-12">
           <Breadcrumbs items={BREADCRUMBS} className="justify-center" />
-          <p className="font-heading text-[10px] tracking-[0.35em] uppercase text-gold/60 mb-3">
+          <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold/60 mb-3">
             Studio A — NoDa Art House
           </p>
           <h1 className="font-display text-4xl lg:text-5xl font-bold text-cream mb-4">
@@ -78,7 +78,7 @@ export default function StudioPage() {
             href={MAPS_DIRECTIONS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 flex items-center justify-center gap-2 font-heading text-[10px] tracking-[0.2em] uppercase text-gold/70 hover:text-gold transition-colors"
+            className="mt-3 flex items-center justify-center gap-2 font-heading text-[12px] tracking-[0.06em] uppercase text-gold/70 hover:text-gold transition-colors"
           >
             <HiLocationMarker /> {STUDIO_ADDRESS} · Get Directions
           </a>
@@ -112,7 +112,7 @@ export default function StudioPage() {
           <p className="text-center mt-6">
             <Link
               to="/"
-              className="font-heading text-[9px] tracking-[0.25em] uppercase text-cream/20 hover:text-gold/50 transition-colors"
+              className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/20 hover:text-gold/50 transition-colors"
             >
               ← Back to shotbyseven.com
             </Link>

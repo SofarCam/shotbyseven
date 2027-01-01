@@ -7,6 +7,7 @@ import { sendBookingEmail } from '../utils/emailService'
 import { trackEvent, trackBooking } from '../utils/analytics'
 import { getDepositUrl } from '../utils/stripe'
 import BookingCalendar from './BookingCalendar'
+import { PICK_SESSION_EVENT } from '../utils/scroll'
 
 const CLOUDINARY_CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME
 const CLOUDINARY_UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET
@@ -48,6 +49,9 @@ const charlotteLocations = [
   { id: 'studio', label: 'Studio A — NoDa Art House (+$60/hr)' },
 ]
 
+// Service cards use a few ids of their own
+const SERVICE_TO_SESSION = { events: 'event' }
+
 export default function SmartBooking() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
@@ -77,6 +81,18 @@ export default function SmartBooking() {
     vision: '',
     budget: '',
   })
+
+  // A service card was tapped: start the form with that session chosen
+  useEffect(() => {
+    const onPick = (e) => {
+      const type = sessionTypes.find(t => t.id === (SERVICE_TO_SESSION[e.detail] || e.detail))
+      if (!type) return
+      setFormData((prev) => ({ ...prev, sessionType: type.id, duration: type.minDuration }))
+      setStep(1)
+    }
+    window.addEventListener(PICK_SESSION_EVENT, onPick)
+    return () => window.removeEventListener(PICK_SESSION_EVENT, onPick)
+  }, [])
   const [sending, setSending] = useState(false)
   const [sendError, setSendError] = useState('')
   const [previousBookings, setPreviousBookings] = useState(null) // null = not looked up yet
@@ -276,10 +292,15 @@ export default function SmartBooking() {
           </p>
         </div>
 
-        <div className="flex justify-center gap-2 mb-12">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className={'w-3 h-3 rounded-full transition-colors duration-300 ' + (step >= i ? 'bg-gold' : 'bg-cream/20')} />
-          ))}
+        <div className="mb-10 max-w-sm mx-auto">
+          <p className="text-center text-sm text-cream/80 mb-3" aria-live="polite">
+            Step {step} of 3: {['your session', 'your date and time', 'your details'][step - 1]}
+          </p>
+          <div className="grid grid-cols-3 gap-2" aria-hidden="true">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className={'h-1 rounded-full transition-colors duration-300 ' + (step >= i ? 'bg-gold' : 'bg-cream/20')} />
+            ))}
+          </div>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-8">
@@ -290,16 +311,17 @@ export default function SmartBooking() {
                 <label className="block font-heading text-xs tracking-[0.2em] uppercase text-gold mb-4">
                   <HiCamera className="inline mr-2" />Session Type
                 </label>
-                <div className="grid sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-2 sm:gap-3">
                   {sessionTypes.map((type) => (
                     <button
                       key={type.id}
                       type="button"
                       onClick={() => setFormData(Object.assign({}, formData, { sessionType: type.id, duration: type.minDuration }))}
-                      className={'p-4 border text-left transition-all relative ' + (formData.sessionType === type.id ? 'border-gold bg-gold/10' : 'border-cream/10 hover:border-gold/30')}
+                      aria-pressed={formData.sessionType === type.id}
+                      className={'p-3 sm:p-4 border text-left press flex flex-col items-start gap-1 ' + (formData.sessionType === type.id ? 'border-gold bg-gold/10' : 'border-cream/25 hover:border-gold/60')}
                     >
                       {type.badge && (
-                        <span className={'absolute top-2 right-2 font-heading text-[8px] tracking-[0.12em] uppercase px-1.5 py-0.5 ' + (type.badge === '777' ? 'text-ink bg-gold' : 'text-ink bg-gold')}>
+                        <span className={'order-last font-heading text-[12px] tracking-[0.06em] uppercase px-1.5 py-0.5 ' + (type.badge === '777' ? 'text-ink bg-gold' : 'text-ink bg-gold')}>
                           {type.badge}
                         </span>
                       )}
@@ -314,7 +336,7 @@ export default function SmartBooking() {
                 <>
                   {sessionTypes.find(t => t.id === formData.sessionType)?.fixed ? (
                     <div className="border border-gold/20 bg-gold/5 p-4">
-                      <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-gold mb-1">The 777 Package — Fixed Rate</p>
+                      <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold mb-1">The 777 Package — Fixed Rate</p>
                       <p className="text-cream/50 text-sm">4-hour editorial shoot · creative call + moodboard · up to 5 looks · 77 edited images · 7 retouched selects · 7 reels · 30 days of captions · full gallery in 7 days</p>
                     </div>
                   ) : (
@@ -349,7 +371,8 @@ export default function SmartBooking() {
                           key={count}
                           type="button"
                           onClick={() => setFormData(Object.assign({}, formData, { headcount: count }))}
-                          className={'font-heading text-[10px] tracking-[0.1em] uppercase px-4 py-2 border transition-all ' + (formData.headcount === count ? 'border-gold bg-gold/10 text-gold' : 'border-cream/10 text-cream/70 hover:border-gold/30')}
+                          aria-pressed={formData.headcount === count}
+                          className={'font-heading text-[12px] tracking-[0.06em] uppercase px-4 min-h-11 border press ' + (formData.headcount === count ? 'border-gold bg-gold/10 text-gold' : 'border-cream/10 text-cream/70 hover:border-gold/30')}
                         >
                           {count === '1' ? 'Just me' : count + ' people'}
                         </button>
@@ -371,9 +394,10 @@ export default function SmartBooking() {
                             newTimes[0] = loc.id === 'studio' ? '' : 'afternoon'
                             setFormData(Object.assign({}, formData, { location: loc.id, theirTimes: newTimes }))
                           }}
-                          className={'p-4 border text-left transition-all ' + (formData.location === loc.id ? 'border-gold bg-gold/10' : 'border-cream/10 hover:border-gold/30')}
+                          aria-pressed={formData.location === loc.id}
+                          className={'p-4 border text-left press ' + (formData.location === loc.id ? 'border-gold bg-gold/10' : 'border-cream/25 hover:border-gold/60')}
                         >
-                          <p className={'font-heading text-[10px] tracking-[0.1em] uppercase ' + (formData.location === loc.id ? 'text-gold' : 'text-cream/50')}>
+                          <p className={'font-heading text-[12px] tracking-[0.06em] uppercase ' + (formData.location === loc.id ? 'text-gold' : 'text-cream/50')}>
                             {loc.label}
                           </p>
                         </button>
@@ -395,6 +419,9 @@ export default function SmartBooking() {
                   >
                     Next: Your Availability
                   </button>
+                  {!formData.location && (
+                    <p className="text-center text-sm text-cream/70 -mt-4">Pick a location to continue.</p>
+                  )}
                 </>
               )}
             </motion.div>
@@ -410,7 +437,7 @@ export default function SmartBooking() {
 
               {formData.location === 'studio' && (
                 <div className="border border-gold/30 bg-gold/5 p-5">
-                  <p className="font-heading text-[10px] tracking-[0.25em] uppercase text-gold mb-2">Studio A — NoDa Art House</p>
+                  <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold mb-2">Studio A — NoDa Art House</p>
                   <p className="text-cream/70 text-sm leading-relaxed">
                     These are times I&apos;m free. I&apos;ll confirm Studio A is open for your slot within 24 hours. Studio rental is $60/hr.
                   </p>
@@ -418,7 +445,7 @@ export default function SmartBooking() {
                     href="https://www.nodaarthouse.com/booking-calendar/1hr-all-access-studio-rental"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block mt-3 font-heading text-[10px] tracking-[0.2em] uppercase text-gold hover:text-gold-light underline underline-offset-4"
+                    className="inline-block mt-3 font-heading text-[12px] tracking-[0.06em] uppercase text-gold hover:text-gold-light underline underline-offset-4"
                   >
                     See NoDa&apos;s calendar →
                   </a>
@@ -441,7 +468,7 @@ export default function SmartBooking() {
 
               {/* Fallback manual entry for 2nd/3rd preference */}
               <div>
-                <p className="font-heading text-[9px] tracking-[0.2em] uppercase text-cream/50 mb-3">
+                <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/50 mb-3">
                   Add backup dates (optional)
                 </p>
                 {[1, 2].map((i) => (

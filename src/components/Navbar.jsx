@@ -29,7 +29,7 @@ export default function Navbar() {
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        transition={{ duration: 0.8, delay: 3.2, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled ? 'bg-ink/90 backdrop-blur-md' : 'bg-transparent'
         }`}
@@ -45,7 +45,7 @@ export default function Navbar() {
                 <Link
                   key={link.label}
                   to={link.href}
-                  className="font-heading text-xs font-medium tracking-[0.2em] uppercase text-cream/50 hover:text-gold transition-colors duration-300 relative group"
+                  className="font-heading text-xs font-medium tracking-[0.2em] uppercase text-cream/80 hover:text-gold transition-colors duration-300 relative group"
                 >
                   {link.label}
                   <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-gold transition-all duration-300 group-hover:w-full" />
@@ -55,7 +55,7 @@ export default function Navbar() {
                   key={link.label}
                   href={link.href}
                   onClick={(e) => { e.preventDefault(); scrollToSection(link.href.slice(1)) }}
-                  className="font-heading text-xs font-medium tracking-[0.2em] uppercase text-cream/50 hover:text-gold transition-colors duration-300 relative group"
+                  className="font-heading text-xs font-medium tracking-[0.2em] uppercase text-cream/80 hover:text-gold transition-colors duration-300 relative group"
                 >
                   {link.label}
                   <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-gold transition-all duration-300 group-hover:w-full" />
@@ -66,8 +66,9 @@ export default function Navbar() {
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-cream p-2"
-            aria-label="Toggle menu"
+            className="md:hidden text-cream p-3 -mr-3"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
           >
             {isOpen ? <HiX size={24} /> : <HiMenuAlt4 size={24} />}
           </button>

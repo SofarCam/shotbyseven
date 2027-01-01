@@ -21,7 +21,7 @@ export default function Hero() {
     >
       {/* Background — <img> instead of background-image so LCP is measurable */}
       <motion.div style={{ y, scale }} className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/30 to-ink z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/30 via-ink/20 to-ink z-10" />
         <img
           src={heroImage}
           alt=""
@@ -39,7 +39,7 @@ export default function Hero() {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.8 }}
+          transition={{ delay: 0.1, duration: 0.5 }}
           className="font-heading text-[11px] tracking-[0.4em] uppercase text-gold mb-4 md:mb-6"
         >
           Charlotte Based Photographer
@@ -48,7 +48,7 @@ export default function Hero() {
         <motion.h1
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ delay: 0.15, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="font-display text-6xl sm:text-7xl md:text-8xl font-bold leading-[0.9] text-cream mb-4"
         >
           Shot by
@@ -59,8 +59,8 @@ export default function Hero() {
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.0, duration: 1 }}
-          className="font-body text-base text-cream/80 max-w-md mx-auto mb-8 md:mb-10"
+          transition={{ delay: 0.3, duration: 0.5 }}
+          className="font-body text-lg text-cream max-w-md mx-auto mb-8 md:mb-10"
         >
           Portraits, grads &amp; brand sessions — $50/hr, 2-hour minimum.
         </motion.p>
@@ -68,44 +68,27 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.4, duration: 0.8 }}
+          transition={{ delay: 0.35, duration: 0.5 }}
           className="flex flex-col items-center gap-4"
         >
           <div className="flex items-center justify-center gap-3 sm:gap-6">
             <a
               href="#smart-booking"
-              className="font-heading text-xs tracking-[0.2em] uppercase whitespace-nowrap px-5 sm:px-8 py-4 bg-gold text-ink hover:bg-gold-light transition-colors duration-300"
+              className="font-heading text-xs tracking-[0.2em] uppercase whitespace-nowrap px-5 sm:px-8 py-4 bg-gold text-ink font-semibold hover:bg-gold-light press"
             >
               Book a Session
             </a>
             <a
               href="#gallery"
-              className="font-heading text-xs tracking-[0.2em] uppercase whitespace-nowrap px-5 sm:px-8 py-4 border border-cream/20 text-cream hover:border-gold/50 hover:text-gold transition-all duration-300"
+              className="font-heading text-xs tracking-[0.2em] uppercase whitespace-nowrap px-5 sm:px-8 py-4 border border-cream/50 bg-ink/30 text-cream hover:border-gold hover:text-gold press"
             >
               View Work
             </a>
           </div>
-          <p className="font-heading text-[10px] tracking-[0.15em] uppercase text-cream/60">
+          <p className="font-heading text-[13px] text-cream/80">
             $50 deposit to hold your date &nbsp;·&nbsp; Confirmation within 24 hours
           </p>
         </motion.div>
-      </motion.div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.0, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 hidden flex-col items-center gap-3"
-      >
-        <span className="font-heading text-[9px] tracking-[0.4em] uppercase text-cream/30">
-          Scroll
-        </span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-[1px] h-10 bg-gradient-to-b from-gold/40 to-transparent"
-        />
       </motion.div>
     </section>
   )

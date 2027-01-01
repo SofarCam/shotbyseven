@@ -2,10 +2,13 @@ import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { useRef, useState, useEffect, useCallback } from 'react'
 import { getFeaturedImages } from '../imageConfig'
 
+const SLIDE_MS = 5000
+
 export default function FeaturedStrip() {
   const featured = getFeaturedImages()
   const [current, setCurrent] = useState(0)
   const [isHovered, setIsHovered] = useState(false)
+  const [isPaused, setIsPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const containerRef = useRef(null)
 
   const { scrollYProgress } = useScroll({
@@ -17,12 +20,12 @@ export default function FeaturedStrip() {
 
   // Auto-advance slideshow
   useEffect(() => {
-    if (isHovered) return
+    if (isHovered || isPaused) return
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % featured.length)
-    }, 2500)
+    }, SLIDE_MS)
     return () => clearInterval(timer)
-  }, [featured.length, isHovered])
+  }, [featured.length, isHovered, isPaused, current])
 
   const goTo = useCallback((i) => setCurrent(i), [])
 
@@ -69,7 +72,7 @@ export default function FeaturedStrip() {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="font-heading text-[10px] tracking-[0.4em] uppercase text-gold/70 block mb-3">
+            <span className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold/70 block mb-3">
               Featured Work
             </span>
             <h3 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-cream leading-[0.9]">
@@ -79,8 +82,8 @@ export default function FeaturedStrip() {
         </AnimatePresence>
 
         {/* Progress dots + counter */}
-        <div className="flex items-center gap-4 mt-10">
-          <span className="font-heading text-[10px] tracking-[0.2em] text-cream/60 tabular-nums">
+        <div className="flex items-center gap-4 mt-4">
+          <span className="font-heading text-[12px] tracking-[0.06em] text-cream/60 tabular-nums">
             {String(current + 1).padStart(2, '0')} / {String(featured.length).padStart(2, '0')}
           </span>
           <div className="flex gap-1.5">
@@ -90,27 +93,37 @@ export default function FeaturedStrip() {
                 onClick={() => goTo(i)}
                 aria-label={`Go to slide ${i + 1}`}
                 aria-current={i === current}
-                className="relative h-[3px] rounded-full overflow-hidden transition-all duration-500"
-                style={{ width: i === current ? 40 : 12 }}
+                className="group/dot relative h-11 flex items-center"
               >
-                <div className="absolute inset-0 bg-cream/10 rounded-full" />
-                {i === current && (
-                  <motion.div
-                    initial={{ width: '0%' }}
-                    animate={{ width: '100%' }}
-                    transition={{ duration: 4, ease: 'linear' }}
-                    key={`progress-${current}`}
-                    className="absolute inset-0 bg-gold rounded-full"
-                  />
-                )}
+                <span
+                  className="relative block h-[3px] rounded-full overflow-hidden bg-cream/40 group-hover/dot:bg-cream/70 transition-colors"
+                  style={{ width: i === current ? 32 : 9 }}
+                >
+                  {i === current && (
+                    <motion.span
+                      initial={{ scaleX: isPaused ? 1 : 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: isPaused || isHovered ? 0 : SLIDE_MS / 1000, ease: 'linear' }}
+                      key={`progress-${current}-${isPaused}`}
+                      className="absolute inset-0 bg-gold rounded-full origin-left"
+                    />
+                  )}
+                </span>
               </button>
             ))}
           </div>
+          <button
+            type="button"
+            onClick={() => setIsPaused((p) => !p)}
+            className="ml-auto md:ml-2 font-heading text-[13px] text-cream/80 hover:text-gold h-11 px-3 press"
+          >
+            {isPaused ? 'Play' : 'Pause'}
+          </button>
         </div>
       </div>
 
       {/* Side navigation arrows */}
-      <div className="absolute inset-y-0 left-0 z-20 flex items-center pl-4 opacity-0 hover:opacity-100 focus-within:opacity-100 transition-opacity">
+      <div className="absolute inset-y-0 left-0 z-20 items-center pl-4 hidden md:flex md:opacity-60 hover:opacity-100 focus-within:opacity-100 transition-opacity">
         <button
           onClick={() => setCurrent((prev) => (prev - 1 + featured.length) % featured.length)}
           aria-label="Previous slide"
@@ -119,7 +132,7 @@ export default function FeaturedStrip() {
           ‹
         </button>
       </div>
-      <div className="absolute inset-y-0 right-0 z-20 flex items-center pr-4 opacity-0 hover:opacity-100 focus-within:opacity-100 transition-opacity">
+      <div className="absolute inset-y-0 right-0 z-20 items-center pr-4 hidden md:flex md:opacity-60 hover:opacity-100 focus-within:opacity-100 transition-opacity">
         <button
           onClick={() => setCurrent((prev) => (prev + 1) % featured.length)}
           aria-label="Next slide"

@@ -6,6 +6,7 @@ const INTRO_KEY = 'sbs_intro_seen'
 export default function Intro({ onComplete }) {
   const [phase, setPhase] = useState(0)
   const [skipped] = useState(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true
     try { return !!sessionStorage.getItem(INTRO_KEY) } catch { return false }
   })
 
@@ -18,13 +19,14 @@ export default function Intro({ onComplete }) {
 
     // First visit this session: run intro, then mark seen
     const timers = [
-      setTimeout(() => setPhase(1), 500),
-      setTimeout(() => setPhase(2), 1400),
-      setTimeout(() => setPhase(3), 2800),
+      setTimeout(() => setPhase(1), 50),
+      // Mount the page behind the shutter so the hero photo is ready when it opens
       setTimeout(() => {
         try { sessionStorage.setItem(INTRO_KEY, '1') } catch { /* storage unavailable */ }
         onComplete()
-      }, 3800),
+      }, 500),
+      setTimeout(() => setPhase(2), 900),
+      setTimeout(() => setPhase(3), 1300),
     ]
     return () => timers.forEach(clearTimeout)
   }, [onComplete, skipped])
@@ -33,6 +35,7 @@ export default function Intro({ onComplete }) {
   function handleSkip() {
     try { sessionStorage.setItem(INTRO_KEY, '1') } catch { /* storage unavailable */ }
     onComplete()
+    setPhase(3)
   }
 
   if (skipped) return null
@@ -42,7 +45,7 @@ export default function Intro({ onComplete }) {
       {phase < 3 && (
         <motion.div
           exit={{ opacity: 0 }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 0.35 }}
           className="fixed inset-0 z-[200] bg-ink flex items-center justify-center overflow-hidden cursor-pointer"
           onClick={handleSkip}
         >
@@ -56,7 +59,7 @@ export default function Intro({ onComplete }) {
                   rotate: i * 45 + (phase >= 2 ? 5 : 0),
                   scaleY: phase >= 2 ? 0 : 1,
                 }}
-                transition={{ duration: 1, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.5, delay: i * 0.02, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute w-[200vmax] h-[200vmax] origin-center"
                 style={{
                   background: `linear-gradient(to bottom, #0D0B09 48%, transparent 48%, transparent 52%, #0D0B09 52%)`,
@@ -105,7 +108,7 @@ export default function Intro({ onComplete }) {
                 scale: phase >= 1 ? 1 : 0.7,
                 filter: phase >= 1 ? 'blur(0px)' : 'blur(20px)',
               }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             >
               {/* Viewfinder frame */}
               <div className="relative inline-block">
@@ -127,9 +130,9 @@ export default function Intro({ onComplete }) {
                   </div>
                 </motion.div>
 
-                <h1 className="font-display text-6xl md:text-8xl font-bold text-cream px-10 py-6">
+                <p className="font-display text-6xl md:text-8xl font-bold text-cream px-10 py-6">
                   SEVEN<span className="text-gold">.</span>
-                </h1>
+                </p>
               </div>
             </motion.div>
 
@@ -140,7 +143,7 @@ export default function Intro({ onComplete }) {
                 y: phase >= 1 ? 0 : 15,
                 letterSpacing: phase >= 1 ? '0.5em' : '0.2em',
               }}
-              transition={{ delay: 0.4, duration: 0.8 }}
+              transition={{ delay: 0.1, duration: 0.4 }}
               className="font-heading text-[10px] uppercase text-cream/50 mt-8"
             >
               Enter the frame
@@ -159,11 +162,11 @@ export default function Intro({ onComplete }) {
             {/* Skip hint — appears after 1s */}
             <motion.p
               initial={{ opacity: 0 }}
-              animate={{ opacity: phase >= 1 ? 0.2 : 0 }}
-              transition={{ delay: 0.8, duration: 0.6 }}
-              className="font-heading text-[8px] tracking-[0.3em] uppercase text-cream/20 mt-10"
+              animate={{ opacity: phase >= 1 ? 1 : 0 }}
+              transition={{ duration: 0.3 }}
+              className="font-heading text-[12px] tracking-[0.1em] text-cream/60 mt-10"
             >
-              tap to skip
+              Tap to skip
             </motion.p>
           </div>
         </motion.div>

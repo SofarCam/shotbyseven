@@ -13,6 +13,13 @@ export default function CustomCursor() {
   const ringX = useSpring(cursorX, springConfig)
   const ringY = useSpring(cursorY, springConfig)
 
+  // Hide the native cursor only while this replacement is on the page
+  useEffect(() => {
+    if (window.matchMedia('(pointer: coarse)').matches) return
+    document.documentElement.classList.add('has-custom-cursor')
+    return () => document.documentElement.classList.remove('has-custom-cursor')
+  }, [])
+
   useEffect(() => {
     const moveCursor = (e) => {
       cursorX.set(e.clientX)

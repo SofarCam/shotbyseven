@@ -87,7 +87,7 @@ function RequestForm({ dates }) {
 
   const input =
     'w-full bg-transparent border-b border-cream/15 focus:border-gold outline-none py-3 text-cream text-sm font-body placeholder:text-cream/20 transition-colors'
-  const label = 'block font-heading text-[10px] tracking-[0.2em] uppercase text-cream/40 mb-1'
+  const label = 'block font-heading text-[12px] tracking-[0.06em] uppercase text-cream/40 mb-1'
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -180,7 +180,7 @@ export default function HolidayMinis() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-5"
+            className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold mb-5"
           >
             Limited Dates · NoDa Art House
           </motion.p>
@@ -234,7 +234,7 @@ export default function HolidayMinis() {
 
         <section id="request" className="py-24 bg-warm-black scroll-mt-24">
           <div className="max-w-3xl mx-auto px-6 lg:px-12">
-            <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-4">
+            <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold mb-4">
               {bookable ? 'Save Your Spot' : 'Be First in Line'}
             </p>
             <h2 className="font-display text-4xl lg:text-5xl font-bold text-cream mb-4">
@@ -250,7 +250,7 @@ export default function HolidayMinis() {
         </section>
 
         <section className="py-24 px-6 lg:px-12 max-w-3xl mx-auto">
-          <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold mb-4">Questions</p>
+          <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold mb-4">Questions</p>
           <h2 className="font-display text-4xl font-bold text-cream mb-10">FAQ</h2>
           <div className="space-y-8">
             {faqs.map((f) => (

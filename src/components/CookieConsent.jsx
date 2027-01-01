@@ -71,19 +71,19 @@ export default function CookieConsent() {
                 <div className="flex items-center gap-3 flex-shrink-0 flex-wrap">
                   <button
                     onClick={() => setManaging(true)}
-                    className="font-heading text-[10px] tracking-[0.15em] uppercase text-cream/40 hover:text-cream px-4 py-2.5 border border-cream/15 hover:border-cream/30 transition-colors"
+                    className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/40 hover:text-cream px-4 py-2.5 border border-cream/15 hover:border-cream/30 transition-colors"
                   >
                     Manage
                   </button>
                   <button
                     onClick={handleRejectAll}
-                    className="font-heading text-[10px] tracking-[0.15em] uppercase text-cream/40 hover:text-cream px-4 py-2.5 border border-cream/15 hover:border-cream/30 transition-colors"
+                    className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/40 hover:text-cream px-4 py-2.5 border border-cream/15 hover:border-cream/30 transition-colors"
                   >
                     Reject Non-Essential
                   </button>
                   <button
                     onClick={handleAcceptAll}
-                    className="font-heading text-[10px] tracking-[0.15em] uppercase text-ink bg-gold hover:bg-gold-light px-5 py-2.5 transition-colors"
+                    className="font-heading text-[12px] tracking-[0.06em] uppercase text-ink bg-gold hover:bg-gold-light px-5 py-2.5 transition-colors"
                   >
                     Accept All
                   </button>
@@ -149,19 +149,19 @@ export default function CookieConsent() {
                 <div className="flex items-center gap-3 flex-wrap">
                   <button
                     onClick={handleSavePreferences}
-                    className="font-heading text-[10px] tracking-[0.15em] uppercase text-ink bg-gold hover:bg-gold-light px-5 py-2.5 transition-colors"
+                    className="font-heading text-[12px] tracking-[0.06em] uppercase text-ink bg-gold hover:bg-gold-light px-5 py-2.5 transition-colors"
                   >
                     Save Preferences
                   </button>
                   <button
                     onClick={handleRejectAll}
-                    className="font-heading text-[10px] tracking-[0.15em] uppercase text-cream/40 hover:text-cream px-4 py-2.5 border border-cream/15 hover:border-cream/30 transition-colors"
+                    className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/40 hover:text-cream px-4 py-2.5 border border-cream/15 hover:border-cream/30 transition-colors"
                   >
                     Reject Non-Essential
                   </button>
                   <button
                     onClick={() => setManaging(false)}
-                    className="font-heading text-[10px] tracking-[0.15em] uppercase text-cream/25 hover:text-cream/50 px-4 py-2.5 transition-colors"
+                    className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/25 hover:text-cream/50 px-4 py-2.5 transition-colors"
                   >
                     Back
                   </button>

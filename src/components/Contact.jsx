@@ -79,7 +79,7 @@ export default function Contact() {
                 <HiMail className="text-gold" />
               </div>
               <div>
-                <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60">Email</p>
+                <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/60">Email</p>
                 <p className="text-cream font-medium">shotbyseven777@gmail.com</p>
               </div>
             </div>
@@ -88,7 +88,7 @@ export default function Contact() {
                 <HiLocationMarker className="text-gold" />
               </div>
               <div>
-                <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60">Studio Location</p>
+                <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/60">Studio Location</p>
                 <p className="text-cream font-medium">NoDa Art House — Charlotte, NC</p>
                 <p className="text-cream/50 text-xs">Studio rental $60/hr · Not included in session pricing</p>
               </div>
@@ -98,7 +98,7 @@ export default function Contact() {
                 <FaInstagram className="text-gold" />
               </div>
               <div>
-                <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60">Instagram</p>
+                <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/60">Instagram</p>
                 <p className="text-cream font-medium group-hover:text-gold transition-colors">@shotbyseven777</p>
               </div>
             </a>
@@ -131,7 +131,7 @@ export default function Contact() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-8">
               <div>
-                <label htmlFor="contact-name" className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 block mb-2">Name</label>
+                <label htmlFor="contact-name" className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/60 block mb-2">Name</label>
                 <input
                   id="contact-name"
                   type="text" name="name" autoComplete="name" value={formData.name} onChange={handleChange} required
@@ -140,7 +140,7 @@ export default function Contact() {
                 />
               </div>
               <div>
-                <label htmlFor="contact-email" className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 block mb-2">Email</label>
+                <label htmlFor="contact-email" className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/60 block mb-2">Email</label>
                 <input
                   id="contact-email"
                   type="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} required
@@ -149,7 +149,7 @@ export default function Contact() {
                 />
               </div>
               <div>
-                <label htmlFor="contact-phone" className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 block mb-2">Phone Number</label>
+                <label htmlFor="contact-phone" className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/60 block mb-2">Phone Number</label>
                 <input
                   id="contact-phone"
                   type="tel" name="phone" autoComplete="tel" value={formData.phone} onChange={handleChange}
@@ -158,7 +158,7 @@ export default function Contact() {
                 />
               </div>
               <div>
-                <label className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 block mb-2">
+                <label className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/60 block mb-2">
                   How would you like to be reached?
                 </label>
                 <div className="flex flex-wrap gap-3 mt-2">
@@ -166,11 +166,12 @@ export default function Contact() {
                     <button
                       key={method}
                       type="button"
+                      aria-pressed={formData.preferredContact === method}
                       onClick={() => setFormData(prev => ({ ...prev, preferredContact: method }))}
-                      className={`font-heading text-[10px] tracking-[0.1em] uppercase px-4 py-2 border transition-all duration-200 ${
+                      className={`font-heading text-[13px] px-4 min-h-11 border press ${
                         formData.preferredContact === method
                           ? 'border-gold bg-gold/10 text-gold'
-                          : 'border-cream/10 text-cream/60 hover:border-gold/30 hover:text-cream/50'
+                          : 'border-cream/30 text-cream/80 hover:border-gold/60'
                       }`}
                     >
                       {method}
@@ -185,7 +186,7 @@ export default function Contact() {
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <label htmlFor="contact-instagram" className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 block mb-2">Instagram Handle</label>
+                  <label htmlFor="contact-instagram" className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/60 block mb-2">Instagram Handle</label>
                   <div className="flex items-center">
                     <span className="text-cream/60 mr-2">@</span>
                     <input
@@ -203,7 +204,7 @@ export default function Contact() {
                 </motion.div>
               )}
               <div>
-                <label htmlFor="contact-message" className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 block mb-2">Message</label>
+                <label htmlFor="contact-message" className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/60 block mb-2">Message</label>
                 <textarea
                   id="contact-message"
                   name="message" value={formData.message} onChange={handleChange} rows={5} required

@@ -58,7 +58,7 @@ function VideoCard({ video, index }) {
       <div className="p-4 bg-warm-black">
         <p className="text-cream/60 text-sm font-body italic leading-relaxed mb-3">&ldquo;{video.quote}&rdquo;</p>
         <p className="font-display text-cream text-sm font-bold">{video.name}</p>
-        <p className="font-heading text-[9px] tracking-[0.2em] uppercase text-cream/60 mt-0.5">{video.session}</p>
+        <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/60 mt-0.5">{video.session}</p>
       </div>
     </motion.div>
   )
@@ -133,11 +133,11 @@ export default function Testimonials() {
             transition={{ duration: 0.5 }}
           >
             <div className="font-display text-5xl text-gold/20 mb-6">&ldquo;</div>
-            <p className="font-body text-xl md:text-2xl leading-relaxed text-cream/60 mb-8 max-w-3xl mx-auto">
+            <p className="font-body text-xl md:text-2xl leading-relaxed text-cream/90 mb-8 max-w-3xl mx-auto">
               {testimonials[current].text}
             </p>
             <p className="font-display text-lg font-bold text-cream">{testimonials[current].name}</p>
-            <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 mt-1">
+            <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/60 mt-1">
               {testimonials[current].role}
             </p>
           </motion.div>
@@ -146,27 +146,27 @@ export default function Testimonials() {
             <button
               onClick={prev}
               aria-label="Previous testimonial"
-              className="w-12 h-12 border border-cream/10 flex items-center justify-center hover:border-gold/30 text-cream/60 hover:text-gold transition-colors"
+              className="w-12 h-12 border border-cream/30 flex items-center justify-center hover:border-gold text-cream/80 hover:text-gold press"
             >
               <HiChevronLeft size={20} />
             </button>
-            <div className="flex gap-2">
+            <div className="flex">
               {testimonials.map((_, i) => (
                 <button
                   key={i}
                   onClick={() => setCurrent(i)}
                   aria-label={`Go to testimonial ${i + 1}`}
                   aria-current={i === current}
-                  className={`h-[2px] rounded-full transition-all duration-300 ${
-                    i === current ? 'bg-gold w-8' : 'bg-cream/10 w-2'
-                  }`}
-                />
+                  className="h-11 px-1 flex items-center"
+                >
+                  <span className={`block h-[3px] rounded-full ${i === current ? 'bg-gold w-8' : 'bg-cream/40 w-3'}`} />
+                </button>
               ))}
             </div>
             <button
               onClick={next}
               aria-label="Next testimonial"
-              className="w-12 h-12 border border-cream/10 flex items-center justify-center hover:border-gold/30 text-cream/60 hover:text-gold transition-colors"
+              className="w-12 h-12 border border-cream/30 flex items-center justify-center hover:border-gold text-cream/80 hover:text-gold press"
             >
               <HiChevronRight size={20} />
             </button>

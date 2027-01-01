@@ -1,6 +1,6 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { scrollToSection } from '../utils/scroll'
+import { pickSession } from '../utils/scroll'
 
 const pillars = [
   {
@@ -81,7 +81,7 @@ export default function SevenFrequency() {
           className="border border-gold/30 bg-gradient-to-br from-gold/5 to-transparent p-10 md:p-16 flex flex-col md:flex-row gap-12 items-start"
         >
           <div className="flex-1">
-            <span className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold/60 block mb-4">
+            <span className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold/60 block mb-4">
               Signature Package
             </span>
             <h3 className="font-display text-4xl md:text-5xl font-bold text-cream mb-2">
@@ -116,17 +116,17 @@ export default function SevenFrequency() {
           <div className="flex-shrink-0 flex flex-col gap-4 md:min-w-[200px]">
             <div className="text-center border border-gold/20 p-6">
               <p className="font-display text-6xl font-bold text-gold leading-none mb-2">777</p>
-              <p className="font-heading text-[9px] tracking-[0.2em] uppercase text-cream/50">
+              <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/50">
                 Alignment · Frequency · Truth
               </p>
             </div>
             <button
-              onClick={() => scrollToSection('smart-booking')}
-              className="w-full font-heading text-[10px] tracking-[0.2em] uppercase text-ink bg-gold px-6 py-4 hover:bg-gold/90 transition-colors"
+              onClick={() => pickSession('777')}
+              className="w-full font-heading text-[12px] tracking-[0.06em] uppercase text-ink bg-gold px-6 py-4 hover:bg-gold/90 transition-colors"
             >
               Book The 777 →
             </button>
-            <p className="text-cream/50 text-[10px] text-center font-heading tracking-wide">
+            <p className="text-cream/50 text-[12px] text-center font-heading tracking-wide">
               Only 7 booked a month · Charlotte & beyond
             </p>
           </div>

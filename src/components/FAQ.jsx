@@ -148,7 +148,7 @@ export default function FAQ() {
           transition={{ duration: 0.7 }}
           className="mb-16"
         >
-          <p className="font-heading text-[10px] tracking-[0.25em] uppercase text-gold mb-4">
+          <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold mb-4">
             Quick Answers
           </p>
           <h2 className="font-display text-5xl md:text-6xl font-bold text-cream leading-tight">

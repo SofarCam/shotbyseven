@@ -110,7 +110,7 @@ export default function Services({ onServiceSelect }) {
           </h2>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
           {services.map((service, i) => {
             const Icon = service.icon
             return (
@@ -118,36 +118,36 @@ export default function Services({ onServiceSelect }) {
                 key={service.title}
                 initial={{ opacity: 0, y: 40 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.1 * i, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={{ y: -6 }}
+                transition={{ delay: 0.05 * i, duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
                 onClick={() => handleCardClick(service)}
-                className={'group p-8 transition-all duration-500 cursor-pointer relative ' + (service.featured ? 'border border-gold/40 bg-gradient-to-br from-gold/8 to-transparent hover:border-gold/60' : 'border border-cream/5 hover:border-gold/30 golden-gradient')}
+                className={'group p-6 lg:p-7 transition-colors duration-200 cursor-pointer relative flex flex-col ' + (service.featured ? 'sm:col-span-full border border-gold bg-gold/10 hover:bg-gold/15' : 'border border-cream/15 hover:border-gold/60')}
               >
                 {service.badge && (
-                  <span className={'absolute top-4 right-4 font-heading text-[9px] tracking-[0.15em] uppercase px-2 py-0.5 ' + (service.badge === '777' ? 'text-ink bg-gold' : 'text-ink bg-gold')}>
+                  <span className={'absolute top-4 right-4 font-heading text-[12px] tracking-[0.06em] uppercase px-2 py-0.5 ' + (service.badge === '777' ? 'text-ink bg-gold' : 'text-ink bg-gold')}>
                     {service.badge}
                   </span>
                 )}
-                <Icon className="text-gold text-2xl mb-6 group-hover:scale-110 transition-transform duration-300" />
-                <h3 className="font-display text-lg font-bold text-cream mb-3">{service.title}</h3>
-                <p className="text-cream/60 text-sm leading-relaxed mb-6">{service.description}</p>
+                <Icon className="text-gold text-2xl mb-4" aria-hidden="true" />
+                <h3 className={'font-display font-bold text-cream mb-1 ' + (service.featured ? 'text-3xl' : 'text-xl')}>{service.title}</h3>
+                <p className="font-heading text-base text-gold mb-3">{service.price}</p>
+                <p className="text-cream/75 text-[15px] leading-relaxed mb-5 max-w-3xl">{service.description}</p>
                 {service.caseStudySlug && (
                   <Link
                     to={`/blog/${service.caseStudySlug}`}
                     onClick={(e) => e.stopPropagation()}
-                    className="inline-block font-heading text-[9px] tracking-[0.15em] uppercase text-cream/60 hover:text-gold underline underline-offset-2 mb-4"
+                    className="inline-block font-heading text-[12px] tracking-[0.06em] uppercase text-cream/60 hover:text-gold underline underline-offset-2 mb-4"
                   >
                     See a Case Study →
                   </Link>
                 )}
-                <div className="flex items-center justify-between">
-                  <span className="font-heading text-[10px] tracking-[0.2em] uppercase text-gold">
-                    {service.price}
-                  </span>
-                  <span className="font-heading text-[10px] tracking-[0.15em] uppercase text-gold/60 group-hover:text-gold transition-colors">
-                    {service.link ? 'Learn More →' : 'Book Now →'}
-                  </span>
-                </div>
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); handleCardClick(service) }}
+                  className={'mt-auto self-start font-heading text-sm min-h-11 px-5 press ' + (service.featured ? 'bg-gold text-ink font-semibold hover:bg-gold-light' : 'border border-gold/60 text-gold hover:bg-gold hover:text-ink')}
+                >
+                  {service.link ? 'See packages' : 'Book this'}
+                  <span className="sr-only">: {service.title}</span>
+                </button>
               </motion.div>
             )
           })}
@@ -169,7 +169,7 @@ export default function Services({ onServiceSelect }) {
           </div>
           <Link
             to="/gift"
-            className="font-heading text-[10px] tracking-[0.2em] uppercase text-ink bg-gold px-6 py-3 hover:bg-gold/90 transition-colors whitespace-nowrap flex-shrink-0"
+            className="font-heading text-[12px] tracking-[0.06em] uppercase text-ink bg-gold px-6 py-3 hover:bg-gold/90 transition-colors whitespace-nowrap flex-shrink-0"
           >
             Buy a Gift Card →
           </Link>
@@ -182,7 +182,7 @@ export default function Services({ onServiceSelect }) {
           transition={{ delay: 0.8, duration: 0.8 }}
           className="mt-10 text-center border border-cream/5 rounded p-4 bg-warm-black/50"
         >
-          <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60">
+          <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/60">
             <span className="text-gold">Studio Note</span> — Sessions requiring studio space are hosted at{' '}
             <a href="https://www.nodaarthouse.org" target="_blank" rel="noopener noreferrer" className="text-gold/60 hover:text-gold underline transition-colors">
               NoDa Art House
@@ -192,7 +192,7 @@ export default function Services({ onServiceSelect }) {
           <div className="mt-4 flex items-center justify-center gap-4">
             <Link
               to="/studio"
-              className="font-heading text-[10px] tracking-[0.2em] uppercase text-gold/70 hover:text-gold border border-gold/30 hover:border-gold/60 px-5 py-2 transition-all duration-200"
+              className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold/70 hover:text-gold border border-gold/30 hover:border-gold/60 px-5 py-2 transition-all duration-200"
             >
               Book Studio A →
             </Link>

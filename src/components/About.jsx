@@ -134,7 +134,7 @@ export default function About() {
                 className="border-t pt-4"
               >
                 <AnimatedCounter target={stat.number} suffix={stat.suffix} isInView={isInView} />
-                <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 mt-1">
+                <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/60 mt-1">
                   {stat.label}
                 </p>
               </motion.div>

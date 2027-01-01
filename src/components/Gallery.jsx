@@ -6,12 +6,12 @@ import { GemMarker } from './HiddenGems'
 
 const categories = ['All', 'Studio', 'Fashion', 'Outdoor', 'Swimwear', 'Maternity/Baby', 'Graduation', 'Sports', 'B&W', 'Proposal/Wedding']
 
-function TiltCard({ children, className, onClick }) {
+function TiltCard({ children, className, onClick, label }) {
   const ref = useRef(null)
 
   const handleMouseMove = useCallback((e) => {
     const el = ref.current
-    if (!el) return
+    if (!el || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
     const rect = el.getBoundingClientRect()
     const x = (e.clientX - rect.left) / rect.width - 0.5
     const y = (e.clientY - rect.top) / rect.height - 0.5
@@ -26,6 +26,10 @@ function TiltCard({ children, className, onClick }) {
   return (
     <div
       ref={ref}
+      role="button"
+      tabIndex={0}
+      aria-label={label}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick() } }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
@@ -109,16 +113,17 @@ export default function Gallery() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.2, duration: 0.8 }}
-          className="flex items-center justify-center gap-2 mb-12 flex-wrap"
+          className="horizontal-scroll !gap-1 sm:!gap-2 items-center mb-8 sm:mb-12 -mx-6 px-6 sm:mx-0 sm:px-0 sm:flex-wrap sm:justify-center"
         >
           {categories.map((cat) => (
             <button
               key={cat}
+              aria-pressed={activeCategory === cat}
               onClick={() => { setActiveCategory(cat); setShowAll(false) }}
-              className={`font-heading text-xs tracking-[0.2em] uppercase px-5 py-2.5 transition-all duration-300 ${
+              className={`font-heading text-xs tracking-[0.2em] uppercase px-4 min-h-11 whitespace-nowrap press ${
                 activeCategory === cat
                   ? 'bg-gold text-ink'
-                  : 'text-cream/70 hover:text-gold'
+                  : 'text-cream/80 hover:text-gold'
               }`}
             >
               {cat}
@@ -132,32 +137,33 @@ export default function Gallery() {
               <motion.div
                 key={img.src}
                 layout
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.5, delay: i * 0.05 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.3, delay: Math.min(i, 6) * 0.04 }}
               >
                 <TiltCard
                   onClick={() => openLightbox(img)}
-                  className="group overflow-hidden cursor-none"
+                  label={`Open ${img.title}, ${img.shootCount} ${img.shootCount === 1 ? 'photo' : 'photos'}`}
+                  className="group overflow-hidden"
                 >
                   <div className="relative overflow-hidden" data-cursor="viewfinder">
                     <img
                       src={img.src}
                       alt={`${img.title} — ${img.category} photography session by Shot by Seven, Charlotte NC`}
                       className={`w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
-                        img.aspect === 'tall' ? 'h-[500px]' :
-                        img.aspect === 'wide' ? 'h-[300px]' : 'h-[400px]'
+                        img.aspect === 'tall' ? 'aspect-[2/3] sm:aspect-auto sm:h-[500px]' :
+                        img.aspect === 'wide' ? 'aspect-[4/5] sm:aspect-auto sm:h-[300px]' : 'aspect-[3/4] sm:aspect-auto sm:h-[400px]'
                       }`}
                       loading="lazy"
                     />
                     {/* Golden hour hover overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
                       <div>
-                        <span className="font-heading text-[10px] tracking-[0.3em] uppercase text-gold block">
+                        <span className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold block">
                           {img.category}
                         </span>
-                        <span className="font-heading text-[8px] tracking-[0.2em] uppercase text-cream/60 mt-1 block">
+                        <span className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/60 mt-1 block">
                           {img.shootCount > 1 ? `${img.shootCount} photos — View shoot` : 'Click to expand'}
                         </span>
                       </div>
@@ -170,7 +176,7 @@ export default function Gallery() {
                             <div key={j} className="w-1.5 h-1.5 rounded-full bg-gold/60 border border-ink/50" />
                           ))}
                         </div>
-                        <span className="font-heading text-[9px] tracking-wider text-gold/70">
+                        <span className="font-heading text-[12px] tracking-wide text-gold/70">
                           {img.shootCount}
                         </span>
                       </div>
@@ -281,7 +287,7 @@ export default function Gallery() {
                   ))}
                 </div>
               )}
-              <div className="font-heading text-[10px] tracking-[0.3em] text-cream/60">
+              <div className="font-heading text-[12px] tracking-[0.06em] text-cream/60">
                 {lightboxShoot.index + 1} / {lightboxShoot.images.length}
                 {lightboxShoot.images.length > 1 && (
                   <span className="text-gold/40 ml-3">✦ Full Shoot</span>

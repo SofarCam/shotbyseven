@@ -9,7 +9,7 @@ import CustomCursor from './components/CustomCursor'
 import FilmGrain from './components/FilmGrain'
 import ScrollProgress from './components/ScrollProgress'
 import SmoothScroll from './components/SmoothScroll'
-import { scrollToSection } from './utils/scroll'
+import { pickSession } from './utils/scroll'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import UrgencyBanner from './components/UrgencyBanner'
@@ -76,8 +76,7 @@ function HomePage() {
   }, [introComplete])
 
   const handleServiceSelect = useCallback((serviceId) => {
-    void serviceId
-    setTimeout(() => scrollToSection('smart-booking'), 100)
+    pickSession(serviceId)
   }, [])
 
   return (
@@ -102,7 +101,6 @@ function HomePage() {
             <Gallery />
             <Testimonials />
             <InstagramStrip />
-            <Marquee />
             <Services onServiceSelect={handleServiceSelect} />
             <SectionDivider />
             <SevenFrequency />

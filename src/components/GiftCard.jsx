@@ -34,7 +34,7 @@ export default function GiftCard() {
 
         <Link
           to="/"
-          className="inline-flex items-center gap-2 font-heading text-[10px] tracking-[0.2em] uppercase text-cream/30 hover:text-gold transition-colors mb-12"
+          className="inline-flex items-center gap-2 font-heading text-[12px] tracking-[0.06em] uppercase text-cream/30 hover:text-gold transition-colors mb-12"
         >
           <HiArrowLeft /> Back to Site
         </Link>
@@ -57,7 +57,7 @@ export default function GiftCard() {
         <div className="space-y-8">
           {/* Amount picker */}
           <div>
-            <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-gold mb-4">
+            <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold mb-4">
               Choose an amount
             </p>
             <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 mb-4">
@@ -94,7 +94,7 @@ export default function GiftCard() {
 
           {/* What's included */}
           <div className="border border-cream/5 p-6 space-y-3">
-            <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-gold mb-4">What&apos;s Included</p>
+            <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold mb-4">What&apos;s Included</p>
             {[
               'Redeemable for any session type — portraits, headshots, graduation, events',
               "No expiration date — use it whenever you're ready",

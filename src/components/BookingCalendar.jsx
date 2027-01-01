@@ -139,7 +139,7 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
   const chosenDate = pendingDate || selectedDate || ''
   const activeDate = openDates.includes(chosenDate) ? chosenDate : ''
 
-  const labelClass = 'block font-heading text-[10px] tracking-[0.2em] uppercase text-cream/60 mb-2'
+  const labelClass = 'block font-heading text-[12px] tracking-[0.06em] uppercase text-cream/60 mb-2'
   const selectClass = 'w-full bg-ink border border-cream/20 text-cream text-sm px-3 py-3 focus:border-gold focus:outline-none disabled:opacity-40'
 
   return (
@@ -148,21 +148,21 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-2">
           <HiCalendar className="text-gold w-4 h-4" />
-          <span className="font-heading text-[10px] tracking-[0.2em] uppercase text-gold">
+          <span className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold">
             {isStudio ? 'Studio Availability' : 'Live Availability'}
           </span>
           {source === 'live' && (
-            <span className="font-heading text-[9px] tracking-[0.1em] uppercase text-green-400/60 border border-green-400/20 px-2 py-0.5">
+            <span className="font-heading text-[12px] tracking-[0.06em] uppercase text-green-400/60 border border-green-400/20 px-2 py-0.5">
               Live
             </span>
           )}
           {source === 'noda' && (
-            <span className="font-heading text-[9px] tracking-[0.1em] uppercase text-gold/50 border border-gold/20 px-2 py-0.5">
+            <span className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold/50 border border-gold/20 px-2 py-0.5">
               NoDa Hours
             </span>
           )}
           {source === 'mock' && (
-            <span className="font-heading text-[9px] tracking-[0.1em] uppercase text-cream/50 border border-cream/10 px-2 py-0.5">
+            <span className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/50 border border-cream/10 px-2 py-0.5">
               Estimated
             </span>
           )}
@@ -188,14 +188,14 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
       </div>
 
       {/* Date range label */}
-      <p className="font-heading text-[9px] tracking-[0.2em] uppercase text-cream/50 mb-4">
+      <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-cream/50 mb-4">
         {viewStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} —{' '}
         {viewEnd.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
       </p>
 
       {loading && (
         <div className="text-center py-8">
-          <p className="font-heading text-[10px] tracking-[0.2em] uppercase text-gold/40 animate-pulse">
+          <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold/40 animate-pulse">
             Checking Cam's calendar...
           </p>
         </div>
@@ -259,7 +259,7 @@ export default function BookingCalendar({ onSelect, selectedDate, selectedTime, 
           className="mt-4 p-3 border border-gold/40 bg-gold/5 flex items-center justify-between"
         >
           <div>
-            <p className="font-heading text-[9px] tracking-[0.2em] uppercase text-gold/50 mb-0.5">Selected</p>
+            <p className="font-heading text-[12px] tracking-[0.06em] uppercase text-gold/50 mb-0.5">Selected</p>
             <p className="text-cream text-sm">
               {new Date(selectedDate + 'T12:00:00').toLocaleDateString('en-US', {
                 weekday: 'long', month: 'long', day: 'numeric'
