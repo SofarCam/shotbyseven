@@ -404,9 +404,10 @@ export default function ChatBot() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages, isTyping])
 
-  // Auto-open once after 45 seconds if visitor hasn't opened it
+  // Auto-open once after 45 seconds if visitor hasn't opened it. Not on phones,
+  // where the panel would cover the photos and the booking form.
   useEffect(() => {
-    if (hasOpened) return
+    if (hasOpened || window.matchMedia('(max-width: 767px)').matches) return
     const timer = setTimeout(() => {
       setIsOpen(true)
       setHasOpened(true)
@@ -519,7 +520,7 @@ export default function ChatBot() {
               </div>
               <div>
                 <p className="font-heading text-xs tracking-[0.15em] uppercase text-cream">Seven's Assistant</p>
-                <p className="font-heading text-[9px] text-green-400/60 flex items-center gap-1">
+                <p className="font-heading text-[12px] text-green-400/90 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 bg-green-400 rounded-full inline-block" />
                   Online — replies instantly
                 </p>
@@ -554,7 +555,7 @@ export default function ChatBot() {
                         <button
                           key={j}
                           onClick={() => handleSend(qr.value)}
-                          className="font-heading text-[10px] tracking-[0.1em] uppercase px-3 py-1.5 border border-gold/30 text-gold/70 hover:bg-gold/10 hover:text-gold rounded-full transition-all duration-200"
+                          className="font-heading text-[13px] px-4 min-h-11 border border-gold/50 text-gold hover:bg-gold/10 hover:text-gold rounded-full transition-all duration-200"
                           style={{ cursor: 'none' }}
                         >
                           {qr.label}

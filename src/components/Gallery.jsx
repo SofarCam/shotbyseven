@@ -131,7 +131,7 @@ export default function Gallery() {
           ))}
         </motion.div>
 
-        <motion.div layout className="masonry-grid">
+        <div className="masonry-grid">
           <AnimatePresence mode="popLayout">
             {(showAll ? displayImages : displayImages.slice(0, PREVIEW_COUNT)).map((img, i) => (
               <motion.div
@@ -188,7 +188,7 @@ export default function Gallery() {
               </motion.div>
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
 
         {!showAll && displayImages.length > PREVIEW_COUNT && (
           <div className="relative -mt-40 pt-40 bg-gradient-to-b from-transparent to-ink text-center pointer-events-none">
