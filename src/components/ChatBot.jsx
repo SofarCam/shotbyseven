@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { HiChat, HiX, HiPaperAirplane } from 'react-icons/hi'
 import { scrollToSection } from '../utils/scroll'
+import { detectIntent } from '../utils/chatIntent'
 
 // ============================================
 // SEVEN BOT — Site Guide & Booking Assistant
@@ -52,43 +53,6 @@ const BOOKING_REPLIES = [
   { label: 'Pricing Info', value: 'services' },
 ]
 
-// Smarter intent detection
-function detectIntent(msg) {
-  if (msg.match(/^(hi|hey|hello|yo|sup|what'?s up|hola|howdy)/)) return 'greeting'
-  if (msg.match(/deposit|down payment|hold.*date|secure.*date|how much.*put down/)) return 'deposit'
-  if (msg.match(/portal|my booking|booking status|check.*booking|track.*session|where.*my|login|log in/)) return 'portal'
-  if (msg.match(/turnaround|how long|when.*photos|when.*gallery|deliver|get.*photos back/)) return 'turnaround'
-  if (msg.match(/loyalty|discount|returning|repeat|come back|previous|been before/)) return 'loyalty'
-  if (msg.match(/cancel|refund|reschedule|policy|policies/)) return 'policy'
-  if (msg.match(/wedding|bride|groom|ceremony|reception|marry/)) return 'wedding'
-  if (msg.match(/proposal|propose|engaged|engagement ring/)) return 'proposal'
-  if (msg.match(/777|seven seventy|signature package|all.in package/)) return '777package'
-  if (msg.match(/mini session|quick session|1.?hour|one hour session/)) return 'mini'
-  if (msg.match(/headshot|linkedin|professional photo|corporate photo|press photo/)) return 'headshots'
-  if (msg.match(/personal brand|branding session|brand photo|content shoot|quarterly|content creator photo/)) return 'personalbranding'
-  if (msg.match(/gift card|give.*session|gift.*photo|buy.*gift/)) return 'giftcard'
-  if (msg.match(/portrait|lifestyle photo/)) return 'portrait'
-  if (msg.match(/couple|partner|boyfriend|girlfriend|anniversary/)) return 'couples'
-  if (msg.match(/grad|graduation|cap and gown|cap & gown|senior year|senior photo/)) return 'graduation'
-  if (msg.match(/matern|pregnan|baby|bump|family|kids|children/)) return 'maternity'
-  if (msg.match(/fashion|editorial|lookbook|creative|concept|model/)) return 'fashion'
-  if (msg.match(/sport|action|fitness|athlete|gym|workout/)) return 'sports'
-  if (msg.match(/studio|noda|art house|indoor/)) return 'studio'
-  if (msg.match(/event|party|birthday|corporate|occasion/)) return 'events'
-  if (msg.match(/travel|destination|out of town|fly|trip|location/)) return 'travel'
-  if (msg.match(/service|package|offer|price|pricing|rate|cost|how much|what.*charge|affordable/)) return 'services'
-  if (msg.match(/book|schedule|appointment|session|available|availability|slot/)) return 'booking'
-  if (msg.match(/gallery|portfolio|work|photo|picture|image|see.*work|past work/)) return 'gallery'
-  if (msg.match(/contact|email|phone|call|reach|talk|message|dm|text/)) return 'contact'
-  if (msg.match(/location|where|address|find you|charlotte/)) return 'location'
-  if (msg.match(/about|who are you|who is seven|story|experience|background|years/)) return 'about'
-  if (msg.match(/instagram|ig|insta|social|follow/)) return 'instagram'
-  if (msg.match(/thank|thanks|thx|appreciate|great|awesome|perfect|love it/)) return 'thanks'
-  if (msg.match(/aerial|drone/)) return 'aerial'
-  if (msg.match(/print|canvas|wall art|album|product/)) return 'prints'
-  return 'fallback'
-}
-
 function getServiceSummary() {
   return Object.values(INFO.services)
     .map(s => `• **${s.name}** — ${s.fixed ? `$${s.basePrice.toLocaleString('en-US')}` : `from $${s.basePrice}`}`)
@@ -116,7 +80,7 @@ function getBotResponse(input) {
     case 'services': {
       const list = getServiceSummary()
       return {
-        text: `Here's what I offer:\n\n${list}\n\nEverything's $${INFO.hourlyRate}/hr with a 2-hour minimum. Add studio time at NoDa Art House for +$${INFO.studioFee}/hr. Ready to book?`,
+        text: `Here's what I offer:\n\n${list}\n\nMost sessions include 2 hours, then $${INFO.hourlyRate}/hr after that. Minis and headshots are 1 hour. Add studio time at NoDa Art House for +$${INFO.studioFee}/hr. Ready to book?`,
         quickReplies: BOOKING_REPLIES,
       }
     }
@@ -288,7 +252,7 @@ function getBotResponse(input) {
 
     case 'booking':
       return {
-        text: `Let's get you booked! 📅\n\nUse the Smart Booking form on this page — pick your session type, duration, location, and availability. I'll respond within 24 hours to confirm.\n\nAll sessions require a **25% deposit** to lock in your date.`,
+        text: `Let's get you booked! 📅\n\nUse the Smart Booking form on this page — pick your session type, duration, location, and availability. I'll respond within 24 hours to confirm.\n\nA deposit locks in your date: **$50** for sessions under $300, **$100** for $300 and up.`,
         quickReplies: [
           { label: 'Go to Booking', value: 'scroll-smart-booking' },
           { label: 'Deposit Info', value: 'deposit' },
